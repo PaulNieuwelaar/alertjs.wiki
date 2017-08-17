@@ -276,3 +276,56 @@ true
 ```javascript
 30
 ```
+
+## Alert.getIFrameWindow
+Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data.
+```javascript
+Alert.getIFrameWindow()
+```
+### Return type
+* **Type: window object.** The window representing the current iFrame being displayed in the light-box. If no iFrames are available, this will return null.
+```javascript
+var iFrameWindow = Alert.getIFrameWindow();
+
+var value = iFrameWindow.document.getElementById("somefield").value;
+```
+
+## Alert.getCrmWindow
+This method gives you context of the CRM form (or client API wrapper if turbo forms are enabled). This allows you to access CRM functions, and your own custom JavaScript libraries from inside iFrame alerts. From inside a web resource, for example, you can call ```parent.Alert.getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
+```javascript
+Alert.getCrmWindow()
+```
+### Return type
+* **Type: window object.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
+```javascript
+var crmWindow = parent.Alert.getCrmWindow();
+
+crmWindow.Xrm.Page.getAttribute("name").setValue("something")
+```
+
+## Alert.htmlEncode
+Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
+  
+NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
+```javascript
+Alert.htmlEncode(text)
+```
+![](https://user-images.githubusercontent.com/14048382/29437663-17e31f40-8406-11e7-99af-84762de10c93.PNG)
+### Parameters
+**text**
+* **Type: String.** The text to encode, e.g. a trace log.
+```javascript
+"  <InnerFault>\n" +
+"    <ErrorCode>-2147220969</ErrorCode>\n" +
+"    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
+"    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
+"    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
+"    <InnerFault i:nil=\"true\" />\n" +
+"    <TraceText i:nil=\"true\" />\n" +
+"  </InnerFault>"
+```
+### Return type
+* **Type: String.** The text passed into the method, with all HTML tags encoded, including line breaks and spacing.
+```javascript
+"&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
+```
