@@ -1,1 +1,1 @@
-Welcome to the alertjs wiki!
+Click on "Documentation" on the right --->
