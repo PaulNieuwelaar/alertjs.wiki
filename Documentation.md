@@ -130,7 +130,7 @@ To access CRM components from inside the web resource document, i.e. to execute 
 **webResourceName**
 * **Type: String.** The schema name of the HTML web resource to display inside the alert. Additional query string parameters can be added to the webResourceName to pass values to the web resource (must be added to the Data query string).
 ```javascript
-"new_/html/tester.html?Data=someVar1%3D1%26SomeVar2%3D2"
+"new_/html/tester.html?Data=" + encodeURIComponent("someVar1=1&someVar2=2")
 ```
 
 **width**
