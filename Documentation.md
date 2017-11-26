@@ -121,6 +121,10 @@ Use this method to display an HTML web resource inside a light-box. The URL of t
 ```javascript
 Alert.showWebResource(webResourceName, width, height, title, buttons, baseUrl, preventCancel, padding)
 ```
+To access the web resource document, i.e. to get the values from inputs on the web resource, you can make a call to [Alert.getIFrameWindow](#alertgetiframewindow) from the button callback of this alert, or from any other JavaScript. This allows you to access any elements inside the web resource being displayed.
+
+To access CRM components from inside the web resource document, i.e. to execute some other form logic on click of a button inside your web resource, you can make a call to [Alert.getCrmWindow](#alertgetcrmwindow) from anywhere inside the web resource. This allows you to call other functions, or access form fields directly from within the web resource.
+
 ![](https://user-images.githubusercontent.com/14048382/29436847-c66e5ed0-8401-11e7-942e-13e775514c7e.PNG)
 ### Parameters
 **webResourceName**
@@ -227,6 +231,10 @@ Use this method to display a URL inside a light-box, via an iFrame. You can also
 ```javascript
 Alert.showIFrame(iframeUrl, width, height, title, buttons, baseUrl, preventCancel, padding)
 ```
+To access the iframe document, i.e. to get the values from inputs on the web page, you can make a call to [Alert.getIFrameWindow](#alertgetiframewindow) from the button callback of this alert, or from any other JavaScript. This allows you to access any elements inside the web page being displayed. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to access its document via this method.
+
+To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [Alert.getCrmWindow](#alertgetcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
+
 ![](https://user-images.githubusercontent.com/14048382/29437314-f9f67574-8403-11e7-9c91-d293ee1ef4f0.PNG)
 ## Parameters
 **iframeUrl**
