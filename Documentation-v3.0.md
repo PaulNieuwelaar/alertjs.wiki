@@ -320,6 +320,8 @@ Use this method to show a prompt containing fields to capture input from the use
 new Alert(options).showPrompt(fields)
 ```
 
+**More content coming soon...**
+
 ## getIFrameWindow
 Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
 ```javascript
@@ -364,6 +366,7 @@ This method gets the responses from the last displayed prompt. Responses are ret
 ```javascript
 new Alert(options).getPromptResponses()
 ```
+**More content coming soon...**
 
 ## htmlEncode
 Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
@@ -397,9 +400,11 @@ This method gets the jquery object for this alert - used for accessing specific 
 ```javascript
 Alert.$(selector, context)
 ```
+**More content coming soon...**
 
 ## get
 This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed.
 ```javascript
 new Alert(options).get()
 ```
+**More content coming soon...**
