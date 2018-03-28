@@ -114,7 +114,7 @@ This can be useful when creating multi-page prompts, for example, to maintain a 
 ## Supported Functions
 * [show](#show)
 * [hide](#hide)
-* [showLoading](#loading)
+* [showLoading](#showloading)
 * [showWebResource](#showwebresource)
 * [showDialogProcess](#showdialogprocess)
 * [showIFrame](#showiframe)
