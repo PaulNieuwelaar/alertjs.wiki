@@ -94,7 +94,7 @@ new Alert(options)
       ```
 
 ## Adding additional attributes
-Once you've created a new Alert(), you can add additional attributes/options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before called .show() etc, and can be chained together.
+Once you've created a new Alert(), you can add additional attributes/options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before calling .show() etc, and can be chained together.
 E.g.:
 ```javascript
 new Alert({ title: "Create new sale", message: "This will create the new sale record." }).show();
