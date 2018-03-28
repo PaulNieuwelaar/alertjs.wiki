@@ -1,0 +1,405 @@
+## Installation & Usage
+1. Download and install the unmanaged solution (recommended), or download the source files from other downloads, and create the required web resources manually using your own publisher prefix and naming style (not recommended as there are hardcoded references in the files).
+1. Make sure to publish all customizations if installing the unmanaged solution, or creating the web resources manually.
+1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the alert.js functions.
+1. Add a reference to the alert.js web resource on your form or view (the other required files are loaded automatically).
+   * For forms, this is simply added through the form properties.
+   * For views, add a "JavaScript Function Action" to the "Command Actions" for your button command, calling the alert.js web resource, where the function is "isNaN" (without quotes). Using the Ribbon Workbench to edit the command is recommended.
+![](https://user-images.githubusercontent.com/14048382/29434700-3c95a122-83f8-11e7-8f3b-ef00fcd1f19d.PNG)
+1. Add a reference to your custom JavaScript web resource where you're making the calls to alert.js. This should be added after the reference to alert.js.
+1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
+
+## Base Alert object
+Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc.
+```javascript
+new Alert(options)
+```
+### Parameters
+**options**
+* **Type: Object.** An object containing all the options for displaying this alert. The object contains the following attributes:
+   * **title**: String. The main (large) text to display inside the message. 
+      ```javascript
+      "Would you like to create a sale?"
+      ```
+
+   * **message**: String. The sub-heading (smaller) text to display below the title. This should be no more than a couple of lines of text. 
+      ```javascript
+      "This will create and open the new sale record."
+      ```
+
+   * **content**: String. This displays directly below the message. This value accepts HTML, and also jQuery elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc. Note: use the htmlEncode function to display things like XML.
+      ```javascript
+      "This will create and open the new sale record."
+      ```
+
+   * **buttons**: Array of Alert.Button objects. The buttons to display inside the alert. If this is set to null, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the alert can only be dismissed using the 'X' or the Alert.hide() function. Note: the default OK button is not displayed when using showIFrame or showWebResource.
+      ```javascript
+      [
+          new Alert.Button("Create Sale", createSaleFunction, true),
+          new Alert.Button("Not now")
+      ]
+      ```
+      * Each Alert.Button object should be created using the following properties:
+      * ```new Alert.Button(label, callback, setFocus, preventClose)```
+         * **label (String)**: The text to display on the button.
+         * **callback (function)**: A custom function to call when the button is clicked. This function accepts no input parameters, and can be declared inline as a dynamic function. A callback is not required, as the button can still close the alert by default (unless you specify otherwise).
+         * **setFocus (bool)**: Specify whether this button should have focus set to it by default, i.e. to allow pressing 'enter' to fire the button command. If there is only one button, focus is automatically set to the button, unless you explicitly set this to false. Buttons with setFocus set to true will display as a 'blue' primary button.
+         * **preventClose (bool)**: Specify whether this button should not close the alert after executing the callback function. By default, if this value is not specified, the alert will be automatically closed after clicking the button. Set this to true if you want to keep the alert open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the alert.
+
+   * **icon**: String. The icon to display beside the message.
+      * **ERROR**: Message will display an error icon.
+      * **WARNING**: Message will display a warning icon.
+      * **INFO**: Message will display an info icon.
+      * **SUCCESS**: Message will display a green tick (success) icon.
+      * **QUESTION**: Message will display a question mark icon.
+      * **LOADING**: Message will display a CRM loading spinner icon.
+      * **SEARCH**: Message will display a search icon.
+      ```javascript
+      "QUESTION"
+      ```
+
+   * **width**: Number. The width of the dialog in pixels. If not specified, this will default to 500px.
+      ```javascript
+      500
+      ```
+
+   * **height**: Number. The height of the dialog in pixels. If not specified, this will default to 250px. If the specified height is greater than 250, the message and icon will align to the top of the alert, which is useful for displaying larger messages or trace logs etc. Otherwise, if the height is 250 or less, the message and icon will align in the middle of the alert, which is best used for simple 1-2 line messages. In either case, if the message content exceeds the height of the alert, a scroll bar will be added allowing the user to read the whole message, and copy the content if needed.
+      ```javascript
+      250
+      ```
+
+   * **baseUrl**: String. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
+      ```javascript
+      "http://server/org"
+      ```
+
+   * **preventCancel**: bool. Specify whether the 'X' to close the alert should be hidden, preventing the user from closing the alert without using one of the specified buttons. By default the 'X' will be displayed, so to hide the 'X', set this to true.
+      ```javascript
+      true
+      ```
+
+   * **padding**: Number. Specify custom padding around the popup (in pixels). If not specified, or set to null, this will default to 20px for standard alerts, 30px for prompts, and 0px for iframes and web resources.
+      ```javascript
+      30
+      ```
+
+   * **fullscreen**: bool. Setting this to true will cause the alert to expand to 100% of the available screen size. This overrides the width and height properties.
+      ```javascript
+      true
+      ```
+
+   * **id**: String. Set a custom ID to allow you to stack multiple alerts without the previous being overwritten.
+      ```javascript
+      "saleAlert"
+      ```
+
+## Adding additional attributes
+Once you've created a new Alert(), you can add additional attributes/options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before called .show() etc, and can be chained together.
+E.g.:
+```javascript
+new Alert({ title: "Create new sale", message: "This will create the new sale record." }).show();
+```
+is the same as:
+```javascript
+new Alert().title("Create new sale").message("This will create the new sale record.").show();
+```
+which is also the same as:
+```javascript
+var saleAlert = new Alert({ title: "Create new sale"}).show();
+saleAlert.message("This will create the new sale record.");
+saleAlert.show();
+```
+This can be useful when creating multi-page prompts, for example, to maintain a base alert object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Alert object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .hide(), etc.
+
+## Supported Functions
+* [show](#show)
+* [hide](#hide)
+* [showLoading](#loading)
+* [showWebResource](#showwebresource)
+* [showDialogProcess](#showdialogprocess)
+* [showIFrame](#showiframe)
+* [showPrompt](#showprompt)
+* [getIFrameWindow](#getiframewindow)
+* [getCrmWindow](#getcrmwindow)
+* [getPromptResponses](#getpromptresponses)
+* [htmlEncode](#htmlencode)
+* [Alert.$](#alert)
+* [get](#get)
+
+## show
+Use this method to show a light-box message. This can be called from a form, view, or anywhere that supports JavaScript. As of version 2.0, the unsupported CRM light-box is no longer being used. Instead a custom dialog is displayed, 100% contained within the solution, meaning the lightbox displays seamlessly on any browser.
+```javascript
+new Alert(options).show()
+```
+![](https://user-images.githubusercontent.com/14048382/29435989-93a71374-83fd-11e7-812d-25293334ab79.PNG)
+
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **title** (defaults to empty string)
+   * **message** (defaults to empty string)
+   * **content** (defaults to empty string)
+   * **buttons** (defaults to a single "OK" button)
+   * **icon** (defaults to null, i.e. no icon)
+   * **width** (defaults to 500)
+   * **height** (defaults to 250)
+   * **preventCancel** (defaults to false)
+   * **padding** (defaults to 20)
+   * **fullscreen** (defaults to false)
+   * **id** (defaults to empty string)
+### Example
+The following example displays an alert with a custom id, title, and message.
+```javascript
+var options = { id: "newSale", title: "Create new sale", message: "This will create a new sale" };
+new Alert(options).show();
+```
+
+## hide
+Use this method to manually hide the alert from code. This is useful if you have a background process running which once completed, will automatically close the alert. This function accepts no input parameters, and has no return type. This will simply hide any alert being displayed at the time.
+```javascript
+new Alert(options).hide()
+```
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **id** (defaults to empty string)
+### Example
+The following code sample hides an alert with the id "newSale".
+```javascript
+var options = { id: "newSale" };
+new Alert(options).hide();
+```
+
+## showLoading
+Use this method to display a small loading spinner with the text "Loading...". This is just a simple wrapper for the Alert.show method with a few standardised defaults, making it easier to reuse when needing to display a loading message.
+```javascript
+new Alert(options).showLoading()
+```
+![](https://user-images.githubusercontent.com/14048382/29436786-77e5c37a-8401-11e7-828d-e21d0ef4c1b0.PNG)
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **title** (defaults to "Loading...")
+   * **message** (defaults to empty string)
+   * **buttons** (defaults to [] - i.e. none)
+   * **icon** (defaults to "LOADING")
+   * **width** (defaults to 250)
+   * **height** (defaults to 150)
+   * **preventCancel** (defaults to true)
+   * **padding** (defaults to 20)
+   * **id** (defaults to empty string)
+### Example
+The following example displays a default loading spinner with a custom id.
+```javascript
+var options = { id: "loading" };
+new Alert(options).showLoading();
+```
+
+## showWebResource
+Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Alert.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Alert.show function.
+```javascript
+new Alert(options).showWebResource(webResourceName)
+```
+To access the web resource document, i.e. to get the values from inputs on the web resource, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web resource being displayed. Note that this is also the first parameter passed to your button callback functions.
+
+To access CRM components from inside the web resource document, i.e. to execute some other form logic on click of a button inside your web resource, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web resource. This allows you to call other functions, or access form fields directly from within the web resource.
+
+![](https://user-images.githubusercontent.com/14048382/29436847-c66e5ed0-8401-11e7-942e-13e775514c7e.PNG)
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **title** (defaults to empty string)
+   * **message** (defaults to empty string)
+   * **buttons** (defaults to [] - i.e. none)
+   * **width** (defaults to 800)
+   * **height** (defaults to 600)
+   * **preventCancel** (defaults to false)
+   * **padding** (defaults to 0)
+   * **fullscreen** (defaults to false)
+   * **id** (defaults to empty string)
+### Parameters
+**webResourceName**
+* **Type: String.** The schema name of the HTML web resource to display inside the alert. Additional query string parameters can be added to the webResourceName to pass values to the web resource (must be added to the Data query string).
+```javascript
+"new_/html/tester.html?Data=" + encodeURIComponent("someVar1=1&someVar2=2")
+```
+### Example
+The following example displays a fullscreen web resource, and accesses the value of an input on the web resource in the button callback.
+```javascript
+var buttonCallback = function(context) {
+    alert(context.document.getElementById("someinput").value);
+};
+
+var options = { fullscreen: true, buttons: [ new Alert.Button("OK", buttonCallback) ] };
+new Alert(options).showWebResource("new_/html/tester.html");
+```
+
+## showDialogProcess
+Use this method to display a CRM dialog process inside a light-box. The URL of the dialog process is generated and then passed into the showIFrame function, which creates an iframe to the dialog process. You can also optionally specify a callback function which will execute when the dialog is completed or cancelled, allowing you to refresh the form for example.
+```javascript
+new Alert(options).showDialogProcess(dialogId, entityName, recordId, callback)
+```
+![](https://user-images.githubusercontent.com/14048382/29437174-4e98e4d2-8403-11e7-95f0-c0f911639925.png)
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **width** (defaults to 800)
+   * **height** (defaults to 600)
+   * **id** (defaults to empty string)
+### Parameters
+**dialogId**
+* **Type: String.** The Guid of the dialog to display. You can find this by opening the process, and getting the 'id' query string parameter from the URL.
+```javascript
+"ac03c16e-40b2-41c4-9831-4f651b77f393"
+```
+
+**entityName**
+* **Type: String.** The schema name of the entity the dialog is being run for.
+```javascript
+"account"
+```
+
+**recordId**
+* **Type: String.** The Guid of the record to run the dialog against. To run the dialog against the current record (i.e. from a form), you can use ```Xrm.Page.data.entity.getId()```.
+```javascript
+Xrm.Page.data.entity.getId()
+```
+
+**callback**
+* **Type: function.** A function to call when the dialog is closed. This should include any code you wish to execute after the user is finished with the dialog, e.g. to refresh the form. Note that this function will fire whether the user completed the dialog, or closed it without completing it. The callback function accepts no parameters, and can be declared inline as a dynamic function.
+```javascript
+function () {
+    Xrm.Page.data.refresh(); 
+}
+```
+### Example
+The following example displays a standard dialog process with a basic callback to refresh the form data.
+```javascript
+var recordId = Xrm.Page.data.entity.getId();
+var dialogId = "ac03c16e-40b2-41c4-9831-4f651b77f393";
+var callback = function() {
+    Xrm.Page.data.refresh(); 
+};
+
+var options = { id: "dialogProcess" };
+new Alert(options).showDialogProcess(dialogId, "account", recordId, callback);
+```
+
+## showIFrame
+Use this method to display a URL inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
+```javascript
+new Alert(options).showIFrame(iframeUrl)
+```
+To access the iframe document, i.e. to get the values from inputs on the web page, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web page being displayed. Note that this is also the first parameter passed to your button callback functions. Cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to access its document via this method.
+
+To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
+
+![](https://user-images.githubusercontent.com/14048382/29437314-f9f67574-8403-11e7-9c91-d293ee1ef4f0.PNG)
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **title** (defaults to empty string)
+   * **message** (defaults to empty string)
+   * **buttons** (defaults to [] - i.e. none)
+   * **width** (defaults to 800)
+   * **height** (defaults to 600)
+   * **preventCancel** (defaults to false)
+   * **padding** (defaults to 0)
+   * **fullscreen** (defaults to false)
+   * **id** (defaults to empty string)
+## Parameters
+**iframeUrl**
+* **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not.
+```javascript
+"http://bing.com"
+```
+### Example
+The following example displays a fullscreen iframe to bing.
+```javascript
+var options = { id: "bingFrame" };
+new Alert(options).showIFrame("https://bing.com");
+```
+
+## showPrompt
+Use this method to show a prompt containing fields to capture input from the user, then return the responses to continue processing.
+```javascript
+new Alert(options).showPrompt(fields)
+```
+
+## getIFrameWindow
+Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
+```javascript
+new Alert(options).getIFrameWindow()
+```
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **id** (defaults to empty string)
+### Return type
+* **Type: window object.** The window representing the current iFrame being displayed in the light-box. If no iFrames are available, this will return null.
+### Example
+The following example displays a web resource, and gets the iframe window in the button callback.
+```javascript
+var options = { id: "webResource" };
+var alertBase = new Alert(options);
+
+var buttonCallback = function (context) {
+    var iframeWindow = alertBase.getIFrameWindow(); // This is the same as the context parameter
+    alert(iframeWindow.document.getElementById("somefield").value);
+};
+
+alertBase.buttons([new Alert.Button("OK", buttonCallback)]);
+alertBase.showWebResource("new_/html/tester.html");
+```
+
+## getCrmWindow
+This method gives you context of the CRM form (or client API wrapper if turbo forms are enabled). This allows you to access CRM functions, and your own custom JavaScript libraries from inside iFrame alerts. From inside a web resource, for example, you can call ```new parent.Alert().getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
+```javascript
+new Alert().getCrmWindow()
+```
+### Return type
+* **Type: window object.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
+### Example
+```javascript
+var crmWindow = new parent.Alert().getCrmWindow();
+
+crmWindow.Xrm.Page.getAttribute("name").setValue("something")
+```
+
+## getPromptResponses
+This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed.
+```javascript
+new Alert(options).getPromptResponses()
+```
+
+## htmlEncode
+Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
+  
+NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
+```javascript
+new Alert().htmlEncode(text)
+```
+![](https://user-images.githubusercontent.com/14048382/29437663-17e31f40-8406-11e7-99af-84762de10c93.PNG)
+### Parameters
+**text**
+* **Type: String.** The text to encode, e.g. a trace log.
+```javascript
+"  <InnerFault>\n" +
+"    <ErrorCode>-2147220969</ErrorCode>\n" +
+"    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
+"    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
+"    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
+"    <InnerFault i:nil=\"true\" />\n" +
+"    <TraceText i:nil=\"true\" />\n" +
+"  </InnerFault>"
+```
+### Return type
+* **Type: String.** The text passed into the method, with all HTML tags encoded, including line breaks and spacing.
+```javascript
+"&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
+```
+
+## Alert.$
+This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed.
+```javascript
+Alert.$(selector, context)
+```
+
+## get
+This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed.
+```javascript
+new Alert(options).get()
+```
