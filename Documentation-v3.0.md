@@ -408,3 +408,6 @@ This method gets the jquery object for this alert - used for accessing specific 
 new Alert(options).get()
 ```
 **More content coming soon...**
+
+## Deprecated functions
+Version 3.0 has deprecated the old way of creating alerts, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward.
