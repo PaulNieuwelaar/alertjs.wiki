@@ -396,7 +396,7 @@ new Alert().htmlEncode(text)
 ```
 
 ## Alert.$
-This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed.
+This method gets the jquery reference from the parent CRM page, which can be used to access elements from the top page where the Alert wrapper is. This can be used with the .get() function to access elements on a particular alert.
 ```javascript
 Alert.$(selector, context)
 ```
