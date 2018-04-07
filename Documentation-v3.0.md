@@ -132,7 +132,7 @@ Use this method to show a light-box message. This can be called from a form, vie
 ```javascript
 new Alert(options).show()
 ```
-![](https://user-images.githubusercontent.com/14048382/29435989-93a71374-83fd-11e7-812d-25293334ab79.PNG)
+![](https://user-images.githubusercontent.com/14048382/38449565-a4a8bcf4-3a64-11e8-9ec0-7de9789e41ea.PNG)
 
 ### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
@@ -189,7 +189,7 @@ Use this method to display a small loading spinner with the text "Loading...". T
 ```javascript
 new Alert(options).showLoading()
 ```
-![](https://user-images.githubusercontent.com/14048382/29436786-77e5c37a-8401-11e7-828d-e21d0ef4c1b0.PNG)
+![](https://user-images.githubusercontent.com/14048382/38449563-a42e1c6a-3a64-11e8-9755-945c3bc7e2ed.PNG)
 ### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to "Loading...")
@@ -217,7 +217,7 @@ To access the web resource document, i.e. to get the values from inputs on the w
 
 To access CRM components from inside the web resource document, i.e. to execute some other form logic on click of a button inside your web resource, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web resource. This allows you to call other functions, or access form fields directly from within the web resource.
 
-![](https://user-images.githubusercontent.com/14048382/29436847-c66e5ed0-8401-11e7-942e-13e775514c7e.PNG)
+![](https://user-images.githubusercontent.com/14048382/38449566-a4d97d6c-3a64-11e8-8ab6-3db52f924ed7.PNG)
 ### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
@@ -305,7 +305,7 @@ To access the iframe document, i.e. to get the values from inputs on the web pag
 
 To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
 
-![](https://user-images.githubusercontent.com/14048382/29437314-f9f67574-8403-11e7-9c91-d293ee1ef4f0.PNG)
+![](https://user-images.githubusercontent.com/14048382/38449648-c77fe134-3a65-11e8-9520-9a9fc7648006.PNG)
 ### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
@@ -335,6 +335,7 @@ Use this method to show a prompt containing fields to capture input from the use
 ```javascript
 new Alert(options).showPrompt(fields)
 ```
+![](https://user-images.githubusercontent.com/14048382/38449564-a47815fe-3a64-11e8-9923-175dd0948ad8.PNG)
 ### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
@@ -515,7 +516,7 @@ NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, y
 ```javascript
 new Alert().htmlEncode(text)
 ```
-![](https://user-images.githubusercontent.com/14048382/29437663-17e31f40-8406-11e7-99af-84762de10c93.PNG)
+![](https://user-images.githubusercontent.com/14048382/38449561-a3cb99f0-3a64-11e8-8ef3-14472b4e6828.PNG)
 ### Parameters
 **text**
 * **Type: String.** The text to encode, e.g. a trace log.
