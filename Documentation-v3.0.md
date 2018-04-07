@@ -9,6 +9,22 @@
 1. Add a reference to your custom JavaScript web resource where you're making the calls to alert.js. This should be added after the reference to alert.js.
 1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
 
+## Supported Functions
+* [show](#show)
+* [hide](#hide)
+* [remove](#remove)
+* [showLoading](#showloading)
+* [showWebResource](#showwebresource)
+* [showDialogProcess](#showdialogprocess)
+* [showIFrame](#showiframe)
+* [showPrompt](#showprompt)
+* [getIFrameWindow](#getiframewindow)
+* [getCrmWindow](#getcrmwindow)
+* [getPromptResponses](#getpromptresponses)
+* [htmlEncode](#htmlencode)
+* [Alert.$](#alert)
+* [get](#get)
+
 ## Base Alert object
 Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc.
 ```javascript
@@ -110,22 +126,6 @@ saleAlert.message("This will create the new sale record.");
 saleAlert.show();
 ```
 This can be useful when creating multi-page prompts, for example, to maintain a base alert object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Alert object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .hide(), etc.
-
-## Supported Functions
-* [show](#show)
-* [hide](#hide)
-* [remove](#remove)
-* [showLoading](#showloading)
-* [showWebResource](#showwebresource)
-* [showDialogProcess](#showdialogprocess)
-* [showIFrame](#showiframe)
-* [showPrompt](#showprompt)
-* [getIFrameWindow](#getiframewindow)
-* [getCrmWindow](#getcrmwindow)
-* [getPromptResponses](#getpromptresponses)
-* [htmlEncode](#htmlencode)
-* [Alert.$](#alert)
-* [get](#get)
 
 ## show
 Use this method to show a light-box message. This can be called from a form, view, or anywhere that supports JavaScript. As of version 2.0, the unsupported CRM light-box is no longer being used. Instead a custom dialog is displayed, 100% contained within the solution, meaning the lightbox displays seamlessly on any browser.
