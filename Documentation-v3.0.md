@@ -387,7 +387,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
             * **text**. String. The text to display in the option set for this option.
             * **value**. Number or String. The value returned if this option is selected.
       * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
-   * **new Alert.Lookup(options, extraAttributes)**
+   * **new Alert.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
       * **options**: Object. The options for the field. The following properties can be set.
          * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
