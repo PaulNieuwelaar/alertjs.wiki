@@ -26,7 +26,7 @@
 * [get](#get)
 
 ## Base Alert object
-Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc.
+Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of alert. See each individual function for more information about which options are available for each. Options that are not available will be ignored.
 ```javascript
 new Alert(options)
 ```
@@ -209,7 +209,7 @@ new Alert(options).showLoading();
 ```
 
 ## showWebResource
-Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Alert.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Alert.show function.
+Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Alert.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Alert.show function. NOTE: If you're wanting to capture input from a user, consider using [showPrompt](#showprompt).
 ```javascript
 new Alert(options).showWebResource(webResourceName)
 ```
