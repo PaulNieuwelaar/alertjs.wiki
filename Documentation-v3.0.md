@@ -326,7 +326,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
 ### Example
 The following example displays a fullscreen iframe to bing.
 ```javascript
-var options = { id: "bingFrame" };
+var options = { id: "bingFrame", fullscreen: true };
 new Alert(options).showIFrame("https://bing.com");
 ```
 
