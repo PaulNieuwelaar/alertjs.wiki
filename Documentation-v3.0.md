@@ -134,7 +134,7 @@ new Alert(options).show()
 ```
 ![](https://user-images.githubusercontent.com/14048382/29435989-93a71374-83fd-11e7-812d-25293334ab79.PNG)
 
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
    * **message** (defaults to empty string)
@@ -159,7 +159,7 @@ Use this method to manually hide the alert from code. This is useful if you have
 ```javascript
 new Alert(options).hide()
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **id** (defaults to empty string)
 ### Example
@@ -174,7 +174,7 @@ Use this method to completely remove the alert from the document. By default ale
 ```javascript
 new Alert(options).remove()
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **id** (defaults to empty string)
 ### Example
@@ -190,7 +190,7 @@ Use this method to display a small loading spinner with the text "Loading...". T
 new Alert(options).showLoading()
 ```
 ![](https://user-images.githubusercontent.com/14048382/29436786-77e5c37a-8401-11e7-828d-e21d0ef4c1b0.PNG)
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to "Loading...")
    * **message** (defaults to empty string)
@@ -218,7 +218,7 @@ To access the web resource document, i.e. to get the values from inputs on the w
 To access CRM components from inside the web resource document, i.e. to execute some other form logic on click of a button inside your web resource, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web resource. This allows you to call other functions, or access form fields directly from within the web resource.
 
 ![](https://user-images.githubusercontent.com/14048382/29436847-c66e5ed0-8401-11e7-942e-13e775514c7e.PNG)
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
    * **message** (defaults to empty string)
@@ -252,7 +252,7 @@ Use this method to display a CRM dialog process inside a light-box. The URL of t
 new Alert(options).showDialogProcess(dialogId, entityName, recordId, callback)
 ```
 ![](https://user-images.githubusercontent.com/14048382/29437174-4e98e4d2-8403-11e7-95f0-c0f911639925.png)
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **width** (defaults to 800)
    * **height** (defaults to 600)
@@ -306,7 +306,7 @@ To access the iframe document, i.e. to get the values from inputs on the web pag
 To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
 
 ![](https://user-images.githubusercontent.com/14048382/29437314-f9f67574-8403-11e7-9c91-d293ee1ef4f0.PNG)
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
    * **message** (defaults to empty string)
@@ -335,7 +335,7 @@ Use this method to show a prompt containing fields to capture input from the use
 ```javascript
 new Alert(options).showPrompt(fields)
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **title** (defaults to empty string)
    * **message** (defaults to empty string)
@@ -423,7 +423,7 @@ Use this method to get the context of an iFrame being displayed in the light-box
 ```javascript
 new Alert(options).getIFrameWindow()
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **id** (defaults to empty string)
 ### Return type
@@ -462,7 +462,7 @@ This method gets the responses from the last displayed prompt. Responses are ret
 ```javascript
 new Alert(options).getPromptResponses()
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **id** (defaults to empty string)
 ### Return type
@@ -570,7 +570,7 @@ This method gets the jquery object for this alert - used for accessing specific 
 ```javascript
 new Alert(options).get()
 ```
-### Supported Options
+### Options
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **id** (defaults to empty string)
 ### Return type
