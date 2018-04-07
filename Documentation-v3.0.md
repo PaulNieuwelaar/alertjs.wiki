@@ -413,7 +413,7 @@ var options = {
 
 var alertBase = new Alert(options);
 alertBase.showPrompt([
-    new Alert.Input({ label: "Subscribe" type: "checkbox" }),
+    new Alert.Input({ label: "Subscribe", type: "checkbox" }),
     new Alert.MultiLine({ label: "Details" })
 ]);
 ```
@@ -503,7 +503,7 @@ var options = {
 
 var alertBase = new Alert(options);
 alertBase.showPrompt([
-    new Alert.Input({ label: "Subscribe" type: "checkbox" }),
+    new Alert.Input({ label: "Subscribe", type: "checkbox" }),
     new Alert.MultiLine({ label: "Details" })
 ]);
 ```
