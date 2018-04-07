@@ -491,18 +491,21 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
 ### Example
 The following example displays a prompt with 2 fields, and accesses the values in the button callback.
 ```javascript
+var alertBase;
 var options = {
     id: "promptExample",
     buttons: [new Alert.Button("OK", function(results) {
-        var subscribe = results[0].value;
-        var details = results[1].value;
+        var responses = alertBase.getPromptResponses(); // This is exactly the same as 'results'
+
+        var subscribe = responses[0].value;
+        var details = responses[1].value;
 
         alert("Subscribe: " + subscribe);
         alert("Details: " + details);
     })]
 };
 
-var alertBase = new Alert(options);
+alertBase = new Alert(options);
 alertBase.showPrompt([
     new Alert.Input({ label: "Subscribe", type: "checkbox" }),
     new Alert.MultiLine({ label: "Details" })
