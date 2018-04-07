@@ -42,7 +42,7 @@ new Alert(options)
       * Each Alert.Button object should be created using the following properties:
       * ```new Alert.Button(label, callback, setFocus, preventClose)```
          * **label (String)**: The text to display on the button.
-         * **callback (function)**: A custom function to call when the button is clicked. This function accepts no input parameters, and can be declared inline as a dynamic function. A callback is not required, as the button can still close the alert by default (unless you specify otherwise).
+         * **callback (function)**: A custom function to call when the button is clicked. This function takes a single input parameter, which contains the prompt responses returned by [getPromptResponses](#getpromptresponses) when using [showPrompt](#showprompt), or the iFrame window returned by [getIFrameWindow](#getiframewindow) when using [showIFrame](#showiframe) and [showWebResource](#showwebresource). This function can be declared inline as a dynamic function. A callback is not required, as the button can still close the alert by default (unless you specify otherwise).
          * **setFocus (bool)**: Specify whether this button should have focus set to it by default, i.e. to allow pressing 'enter' to fire the button command. If there is only one button, focus is automatically set to the button, unless you explicitly set this to false. Buttons with setFocus set to true will display as a 'blue' primary button.
          * **preventClose (bool)**: Specify whether this button should not close the alert after executing the callback function. By default, if this value is not specified, the alert will be automatically closed after clicking the button. Set this to true if you want to keep the alert open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the alert.
 
@@ -114,6 +114,7 @@ This can be useful when creating multi-page prompts, for example, to maintain a 
 ## Supported Functions
 * [show](#show)
 * [hide](#hide)
+* [remove](#remove)
 * [showLoading](#showloading)
 * [showWebResource](#showwebresource)
 * [showDialogProcess](#showdialogprocess)
@@ -154,7 +155,7 @@ new Alert(options).show();
 ```
 
 ## hide
-Use this method to manually hide the alert from code. This is useful if you have a background process running which once completed, will automatically close the alert. This function accepts no input parameters, and has no return type. This will simply hide any alert being displayed at the time.
+Use this method to manually hide the alert from code. This is useful if you have a background process running which once completed, will automatically close the alert. This is the default behaviour when closing an alert using the 'X' or by using a button.
 ```javascript
 new Alert(options).hide()
 ```
@@ -166,6 +167,21 @@ The following code sample hides an alert with the id "newSale".
 ```javascript
 var options = { id: "newSale" };
 new Alert(options).hide();
+```
+
+## remove
+Use this method to completely remove the alert from the document. By default alerts are only hidden when closed, and will remain in the DOM. Use this function to completely remove it once you're done accessing any information from the alert.
+```javascript
+new Alert(options).remove()
+```
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **id** (defaults to empty string)
+### Example
+The following code sample removes an alert with the id "newSale".
+```javascript
+var options = { id: "newSale" };
+new Alert(options).remove();
 ```
 
 ## showLoading
@@ -301,7 +317,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **padding** (defaults to 0)
    * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
-## Parameters
+### Parameters
 **iframeUrl**
 * **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not.
 ```javascript
@@ -315,12 +331,92 @@ new Alert(options).showIFrame("https://bing.com");
 ```
 
 ## showPrompt
-Use this method to show a prompt containing fields to capture input from the user, then return the responses to continue processing.
+Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses) to continue processing.
 ```javascript
 new Alert(options).showPrompt(fields)
 ```
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **title** (defaults to empty string)
+   * **message** (defaults to empty string)
+   * **buttons** (defaults to a single "OK" button)
+   * **icon** (defaults to null, i.e. no icon)
+   * **width** (defaults to 500)
+   * **height** (defaults to 250)
+   * **preventCancel** (defaults to false)
+   * **padding** (defaults to 30)
+   * **fullscreen** (defaults to false)
+   * **id** (defaults to empty string)
+### Parameters
+**fields**
+* **Type: Array of Objects.** The fields to display inside the prompt. Each type of field is constructed differently.
+   * **new Alert.Group(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the group.
+         * **fields**: Array of Objects. The fields to display inside the group. These fields are created exactly as above.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
+   * **new Alert.Input(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
+         * **value**: The default value for the input. The type of object depends on the 'type' used for this input. E.g. 'number' takes a Number, 'date' and 'datetime-local' take a Date object, and 'text' takes a String.
+         * **type**: String. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
+            * **text**
+            * **number**. Specify 'min' and 'max' etc using extraAttributes.
+            * **date**. Does not display a date picker in Internet Explorer.
+            * **datetime-local**. Does not display a date picker in Internet Explorer.
+            * **radio**. Specify 'name' using extraAttributes.
+            * **checkbox**
+            * **file**. Specify 'multiple' using extraAttributes.
+            * **range**
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
+   * **new Alert.MultiLine(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
+         * **value**: String. The default value for the text area.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the text area. This can include things like: { maxlength: 200 } to set a max length on the text area.
+   * **new Alert.OptionSet(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the option set will be displayed without a label.
+         * **value**: Number, String, or Array of Strings. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
+         * **options**: Array of Objects. The options to display in the option set. This value uses the exact same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
+            * **text**. String. The text to display in the option set for this option.
+            * **value**. Number or String. The value returned if this option is selected.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
+   * **new Alert.Lookup(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
+         * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain 'id', 'name', and 'entityType'. Although this is an Array, only one lookup object is supported.
+         * **entityTypes**: Array of Strings. The entity types to look up. E.g. ["contact"] for a contact lookup, or ["account", "contact"] for a customer lookup.
+         * **customFilters**: Array of Strings. Custom filters to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
+```javascript
+[new Alert.Input({ label: "Name" }), new Alert.MultiLine({ label: "Details" })]
+```
+### Example
+The following example displays a prompt with 2 fields, and accesses the values in the button callback.
+```javascript
+var options = {
+    id: "promptExample",
+    buttons: [new Alert.Button("OK", function(results) {
+        var subscribe = results[0].value;
+        var details = results[1].value;
 
-**More content coming soon...**
+        alert("Subscribe: " + subscribe);
+        alert("Details: " + details);
+    })]
+};
+
+var alertBase = new Alert(options);
+alertBase.showPrompt([
+    new Alert.Input({ label: "Subscribe" type: "checkbox" }),
+    new Alert.MultiLine({ label: "Details" })
+]);
+```
 
 ## getIFrameWindow
 Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
@@ -362,11 +458,55 @@ crmWindow.Xrm.Page.getAttribute("name").setValue("something")
 ```
 
 ## getPromptResponses
-This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed.
+This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed. This value is also returned as the first parameter of each button callback when using [showPrompt](#showprompt).
 ```javascript
 new Alert(options).getPromptResponses()
 ```
-**More content coming soon...**
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **id** (defaults to empty string)
+### Return type
+* **Type: Array of Objects.** The responses from all fields on a prompt. Each object consists of an 'id' and a 'value'. Each response is returned in the same order as it is added to the prompt, so they can be accessed by their index in the array or by checking their 'id' attribute.
+   * **id (String)**: The 'id' exactly matches the 'id' given to the field when creating the prompt. If no 'id' was specified on the field, this will be an empty string.
+   * **value (Object)**: The 'value' represents the field value. This is different depending on the type of field used.
+      * **Alert.Group**: Returns an Array of Objects. This contains all the fields within this group. Each object follows the same structure as above, consisting of an 'id' and 'value'.
+      * **Alert.Input**: The value returned will depend on the HTML input 'type' used. The following values will be returned for different HTML input types.
+         * **text**: Returns a String.
+         * **date**: Returns a Date.
+         * **datetime-local**: Returns a Date.
+         * **radio**: Returns a bool. Returns true if checked, otherwise false.
+         * **checkbox**: Returns a bool. Returns true if checked, otherwise false.
+         * **number**: Returns a Number.
+         * **range**: Returns a Number.
+         * **file**: Returns an Array of File Objects. Returns the data for the uploaded file(s). Each file object has the following attributes:
+            * **lastModifiedDate**: Date. The last modified date of the file.
+            * **name**: String. The file name.
+            * **size**: Number. The file size in bytes.
+            * **type**: String. The file type, e.g. "text/plain".
+            * **value**: String. The file contents in base64.
+      * **Alert.OptionSet**: Returns a Number, String, or Array of Strings. This is the value from the selected option(s). If this is numeric, it will return a Number, otherwise a String. If the 'multiple' attribute is added to the field, this will return an Array of the selected options as Strings.
+      * **Alert.Lookup**: Returns an Array of Lookup Objects. This returns the same structure as a CRM lookup using .getValue(). The lookup object consists of a 'name', 'id', and 'entityType'.
+      * **Alert.MultiLine**: Returns a String.
+### Example
+The following example displays a prompt with 2 fields, and accesses the values in the button callback.
+```javascript
+var options = {
+    id: "promptExample",
+    buttons: [new Alert.Button("OK", function(results) {
+        var subscribe = results[0].value;
+        var details = results[1].value;
+
+        alert("Subscribe: " + subscribe);
+        alert("Details: " + details);
+    })]
+};
+
+var alertBase = new Alert(options);
+alertBase.showPrompt([
+    new Alert.Input({ label: "Subscribe" type: "checkbox" }),
+    new Alert.MultiLine({ label: "Details" })
+]);
+```
 
 ## htmlEncode
 Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
@@ -396,18 +536,56 @@ new Alert().htmlEncode(text)
 ```
 
 ## Alert.$
-This method gets the jquery reference from the parent CRM page, which can be used to access elements from the top page where the Alert wrapper is. This can be used with the .get() function to access elements on a particular alert.
+This method acts as a wrapper for CRM's jQuery function, which can be used to access elements from an Alert. The context can be set to a particular alert using the [.get()](#get) function. If the context is not provided, this will default to the top Alert context, which will apply to all alerts being displayed at the time.
 ```javascript
 Alert.$(selector, context)
 ```
-**More content coming soon...**
+### Parameters
+**selector**
+* **Type: String.** The jQuery selector expression to use. This works exactly the same as the selectors for jQuery normally.
+```javascript
+"#someInput"
+```
+**context**
+* **Type: Element or jQuery object.** An optional parameter to filter the selector to within a certain context, i.e. a particular alert. This works exactly the same as the second context parameter for jQuery normally.
+```javascript
+new Alert({ id: "someAlert" }).get()
+```
+### Return type
+* **Type: jQuery object.** The jQuery object containing the results of the selector query. This is exactly the same as what jQuery normally returns.
+### Example
+The following example gets the jQuery object for an alert, and uses it to access the content of the alert to add an onchange event to one of the inputs.
+```javascript
+var options = { id: "promptExample" };
+var alertBase = new Alert(options);
+alertBase.showPrompt([new Alert.Input({ id: "inputExample" })]);
+
+var $alert = alertBase.get();
+var $inputExample = Alert.$("#inputExample input", $alert);
+$inputExample.on("change", function() { alert(this.value); });
+```
 
 ## get
-This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed.
+This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed. This must be called after showing the alert.
 ```javascript
 new Alert(options).get()
 ```
-**More content coming soon...**
+### Supported Options
+See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+   * **id** (defaults to empty string)
+### Return type
+* **Type: jQuery object.** The jQuery object wrapper for a particular alert being displayed.
+### Example
+The following example gets the jQuery object for an alert, and uses it to access the content of the alert to add an onchange event to one of the inputs.
+```javascript
+var options = { id: "promptExample" };
+var alertBase = new Alert(options);
+alertBase.showPrompt([new Alert.Input({ id: "inputExample" })]);
+
+var $alert = alertBase.get();
+var $inputExample = Alert.$("#inputExample input", $alert);
+$inputExample.on("change", function() { alert(this.value); });
+```
 
 ## Deprecated functions
 Version 3.0 has deprecated the old way of creating alerts, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward.
