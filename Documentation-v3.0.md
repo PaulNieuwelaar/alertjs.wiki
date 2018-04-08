@@ -385,7 +385,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
          * **value**: Number, String, or Array of Strings. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
          * **options**: Array of Objects. The options to display in the option set. This value uses the exact same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
             * **text**. String. The text to display in the option set for this option.
-            * **value**. Number or String. The value returned if this option is selected.
+            * **value**. Number or String. The value returned if this option is selected. Options with a value of -1 (as a number) or "null" (as a string) will be ignored.
       * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
    * **new Alert.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
       * **options**: Object. The options for the field. The following properties can be set.
