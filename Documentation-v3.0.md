@@ -469,7 +469,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
 ### Return type
 * **Type: Array of Objects.** The responses from all fields on a prompt. Each object consists of an 'id' and a 'value'. Each response is returned in the same order as it is added to the prompt, so they can be accessed by their index in the array or by checking their 'id' attribute.
    * **id (String)**: The 'id' exactly matches the 'id' given to the field when creating the prompt. If no 'id' was specified on the field, this will be an empty string.
-   * **value (Object)**: The 'value' represents the field value. This is different depending on the type of field used.
+   * **value (Object)**: The 'value' represents the field value. This is different depending on the type of field used. Empty values will become 'null'.
       * **Alert.Group**: Returns an Array of Objects. This contains all the fields within this group. Each object follows the same structure as above, consisting of an 'id' and 'value'.
       * **Alert.Input**: The value returned will depend on the HTML input 'type' used. The following values will be returned for different HTML input types.
          * **text**: Returns a String.
