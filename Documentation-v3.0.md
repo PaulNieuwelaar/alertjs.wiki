@@ -538,6 +538,30 @@ new Alert().htmlEncode(text)
 ```javascript
 "&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
 ```
+### Example
+The following example encodes a plugin trace log containing XML markup, line breaks, and spacing, and then displays it in the message of an alert.
+```javascript
+var errorTrace = 
+    "  <InnerFault>\n" +
+    "    <ErrorCode>-2147220969</ErrorCode>\n" +
+    "    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
+    "    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
+    "    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
+    "    <InnerFault i:nil=\"true\" />\n" +
+    "    <TraceText i:nil=\"true\" />\n" +
+    "  </InnerFault>";
+
+var options = {
+    id: "pluginError",
+    title: "Error occurred during plugin execution",
+    message: new Alert().htmlEncode("Plugin stack trace:\n\n" + errorTrace),
+    icon:"ERROR",
+    width: 620,
+    height: 310
+};
+
+new Alert(options).show();
+```
 
 ## Alert.$
 This method acts as a wrapper for CRM's jQuery function, which can be used to access elements from an Alert. The context can be set to a particular alert using the [.get()](#get) function. If the context is not provided, this will default to the top Alert context, which will apply to all alerts being displayed at the time.
