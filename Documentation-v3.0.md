@@ -1,4 +1,4 @@
-For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
+### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
 
 # Contents
 * [Installation & Usage](#installation--usage)
