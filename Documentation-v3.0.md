@@ -338,7 +338,7 @@ new Alert(options).showIFrame("https://bing.com");
 ```
 
 # showPrompt
-Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses) to continue processing.
+Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses), or using the first parameter inside the button callback, and then use those values to continue processing.
 ```javascript
 new Alert(options).showPrompt(fields)
 ```
