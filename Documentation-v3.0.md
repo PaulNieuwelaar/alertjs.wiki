@@ -1,4 +1,25 @@
-## Installation & Usage
+# Contents
+* [Installation & Usage](#installation--usage)
+* [Base Alert object](#base-alert-object)
+* [Adding additional options](#adding-additional-options)
+* **Functions:**
+   * [show](#show)
+   * [hide](#hide)
+   * [remove](#remove)
+   * [showLoading](#showloading)
+   * [showWebResource](#showwebresource)
+   * [showDialogProcess](#showdialogprocess)
+   * [showIFrame](#showiframe)
+   * [showPrompt](#showprompt)
+   * [getIFrameWindow](#getiframewindow)
+   * [getCrmWindow](#getcrmwindow)
+   * [getPromptResponses](#getpromptresponses)
+   * [htmlEncode](#htmlencode)
+   * [Alert.$](#alert)
+   * [get](#get)
+* [Deprecated functions](#deprecated-functions)
+
+# Installation & Usage
 1. Download and install the unmanaged solution (recommended), or download the source files from other downloads, and create the required web resources manually using your own publisher prefix and naming style (not recommended as there are hardcoded references in the files).
 1. Make sure to publish all customizations if installing the unmanaged solution, or creating the web resources manually.
 1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the alert.js functions.
@@ -9,23 +30,7 @@
 1. Add a reference to your custom JavaScript web resource where you're making the calls to alert.js. This should be added after the reference to alert.js.
 1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
 
-## Supported Functions
-* [show](#show)
-* [hide](#hide)
-* [remove](#remove)
-* [showLoading](#showloading)
-* [showWebResource](#showwebresource)
-* [showDialogProcess](#showdialogprocess)
-* [showIFrame](#showiframe)
-* [showPrompt](#showprompt)
-* [getIFrameWindow](#getiframewindow)
-* [getCrmWindow](#getcrmwindow)
-* [getPromptResponses](#getpromptresponses)
-* [htmlEncode](#htmlencode)
-* [Alert.$](#alert)
-* [get](#get)
-
-## Base Alert object
+# Base Alert object
 Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of alert. See each individual function for more information about which options are available for each. Options that are not available will be ignored.
 ```javascript
 new Alert(options)
@@ -109,8 +114,8 @@ new Alert(options)
       "saleAlert"
       ```
 
-## Adding additional attributes
-Once you've created a new Alert(), you can add additional attributes/options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before calling .show() etc, and can be chained together.
+# Adding additional options
+Once you've created a new Alert(), you can add additional options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before calling .show() etc, and can be chained together.
 E.g.:
 ```javascript
 new Alert({ title: "Create new sale", message: "This will create the new sale record." }).show();
@@ -127,7 +132,7 @@ saleAlert.show();
 ```
 This can be useful when creating multi-page prompts, for example, to maintain a base alert object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Alert object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .hide(), etc.
 
-## show
+# show
 Use this method to show a light-box message. This can be called from a form, view, or anywhere that supports JavaScript. As of version 2.0, the unsupported CRM light-box is no longer being used. Instead a custom dialog is displayed, 100% contained within the solution, meaning the lightbox displays seamlessly on any browser.
 ```javascript
 new Alert(options).show()
@@ -154,7 +159,7 @@ var options = { id: "newSale", title: "Create new sale", message: "This will cre
 new Alert(options).show();
 ```
 
-## hide
+# hide
 Use this method to manually hide the alert from code. This is useful if you have a background process running which once completed, will automatically close the alert. This is the default behaviour when closing an alert using the 'X' or by using a button.
 ```javascript
 new Alert(options).hide()
@@ -169,7 +174,7 @@ var options = { id: "newSale" };
 new Alert(options).hide();
 ```
 
-## remove
+# remove
 Use this method to completely remove the alert from the document. By default alerts are only hidden when closed, and will remain in the DOM. Use this function to completely remove it once you're done accessing any information from the alert.
 ```javascript
 new Alert(options).remove()
@@ -184,7 +189,7 @@ var options = { id: "newSale" };
 new Alert(options).remove();
 ```
 
-## showLoading
+# showLoading
 Use this method to display a small loading spinner with the text "Loading...". This is just a simple wrapper for the Alert.show method with a few standardised defaults, making it easier to reuse when needing to display a loading message.
 ```javascript
 new Alert(options).showLoading()
@@ -208,7 +213,7 @@ var options = { id: "loading" };
 new Alert(options).showLoading();
 ```
 
-## showWebResource
+# showWebResource
 Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Alert.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Alert.show function. NOTE: If you're wanting to capture input from a user, consider using [showPrompt](#showprompt).
 ```javascript
 new Alert(options).showWebResource(webResourceName)
@@ -246,7 +251,7 @@ var options = { fullscreen: true, buttons: [ new Alert.Button("OK", buttonCallba
 new Alert(options).showWebResource("new_/html/tester.html");
 ```
 
-## showDialogProcess
+# showDialogProcess
 Use this method to display a CRM dialog process inside a light-box. The URL of the dialog process is generated and then passed into the showIFrame function, which creates an iframe to the dialog process. You can also optionally specify a callback function which will execute when the dialog is completed or cancelled, allowing you to refresh the form for example.
 ```javascript
 new Alert(options).showDialogProcess(dialogId, entityName, recordId, callback)
@@ -296,7 +301,7 @@ var options = { id: "dialogProcess" };
 new Alert(options).showDialogProcess(dialogId, "account", recordId, callback);
 ```
 
-## showIFrame
+# showIFrame
 Use this method to display a URL inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
 ```javascript
 new Alert(options).showIFrame(iframeUrl)
@@ -330,7 +335,7 @@ var options = { id: "bingFrame", fullscreen: true };
 new Alert(options).showIFrame("https://bing.com");
 ```
 
-## showPrompt
+# showPrompt
 Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses) to continue processing.
 ```javascript
 new Alert(options).showPrompt(fields)
@@ -419,7 +424,7 @@ alertBase.showPrompt([
 ]);
 ```
 
-## getIFrameWindow
+# getIFrameWindow
 Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
 ```javascript
 new Alert(options).getIFrameWindow()
@@ -444,7 +449,7 @@ alertBase.buttons([new Alert.Button("OK", buttonCallback)]);
 alertBase.showWebResource("new_/html/tester.html");
 ```
 
-## getCrmWindow
+# getCrmWindow
 This method gives you context of the CRM form (or client API wrapper if turbo forms are enabled). This allows you to access CRM functions, and your own custom JavaScript libraries from inside iFrame alerts. From inside a web resource, for example, you can call ```new parent.Alert().getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
 ```javascript
 new Alert().getCrmWindow()
@@ -458,7 +463,7 @@ var crmWindow = new parent.Alert().getCrmWindow();
 crmWindow.Xrm.Page.getAttribute("name").setValue("something")
 ```
 
-## getPromptResponses
+# getPromptResponses
 This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed. This value is also returned as the first parameter of each button callback when using [showPrompt](#showprompt).
 ```javascript
 new Alert(options).getPromptResponses()
@@ -512,7 +517,7 @@ alertBase.showPrompt([
 ]);
 ```
 
-## htmlEncode
+# htmlEncode
 Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
   
 NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
@@ -563,7 +568,7 @@ var options = {
 new Alert(options).show();
 ```
 
-## Alert.$
+# Alert.$
 This method acts as a wrapper for CRM's jQuery function, which can be used to access elements from an Alert. The context can be set to a particular alert using the [.get()](#get) function. If the context is not provided, this will default to the top Alert context, which will apply to all alerts being displayed at the time.
 ```javascript
 Alert.$(selector, context)
@@ -593,7 +598,7 @@ var $inputExample = Alert.$("#inputExample input", $alert);
 $inputExample.on("change", function() { alert(this.value); });
 ```
 
-## get
+# get
 This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed. This must be called after showing the alert.
 ```javascript
 new Alert(options).get()
@@ -615,5 +620,5 @@ var $inputExample = Alert.$("#inputExample input", $alert);
 $inputExample.on("change", function() { alert(this.value); });
 ```
 
-## Deprecated functions
+# Deprecated functions
 Version 3.0 has deprecated the old way of creating alerts, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward.
