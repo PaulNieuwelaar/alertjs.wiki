@@ -1,1 +1,20 @@
-Click on "[Documentation](Documentation)" on the right --->
+# Contents
+* [Installation & Usage](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#installation--usage)
+* [Base Alert object](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#base-alert-object)
+* [Adding additional options](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#adding-additional-options)
+* **Functions:**
+   * [show](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#show)
+   * [hide](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#hide)
+   * [remove](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#remove)
+   * [showLoading](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#showloading)
+   * [showWebResource](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#showwebresource)
+   * [showDialogProcess](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#showdialogprocess)
+   * [showIFrame](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#showiframe)
+   * [showPrompt](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#showprompt)
+   * [getIFrameWindow](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#getiframewindow)
+   * [getCrmWindow](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#getcrmwindow)
+   * [getPromptResponses](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#getpromptresponses)
+   * [htmlEncode](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#htmlencode)
+   * [Alert.$](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#alert)
+   * [get](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#get)
+* [Deprecated functions](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#deprecated-functions)
