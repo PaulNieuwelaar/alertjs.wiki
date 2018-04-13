@@ -1,4 +1,3 @@
-# Contents
 * [Installation & Usage](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#installation--usage)
 * [Base Alert object](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#base-alert-object)
 * [Adding additional options](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#adding-additional-options)
