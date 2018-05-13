@@ -22,8 +22,8 @@
 * [Deprecated functions](#deprecated-functions)
 
 # Installation & Usage
-1. Download and install the unmanaged solution (recommended), or download the source files from other downloads, and create the required web resources manually using your own publisher prefix and naming style (not recommended as there are hardcoded references in the files).
-1. Make sure to publish all customizations if installing the unmanaged solution, or creating the web resources manually.
+1. [Contact us](https://www.magnetismsolutions.com/contact-us) to download the version 3.0 trial managed solution, and to discuss pricing. The process of downloading the trial, and purchasing the full version will all be made available online in the near future.
+1. Install the managed solution. If updating from the v2.1 unmanaged solution, you will need to delete the solution (not the components) before importing the new managed solution. If you've previously created the alert.js files using your own publisher prefix, it is recommended that you replace these with the 'mag_' files contained in the managed solution for better support going forward, however if you need to keep using your own prefix for now, [get in contact with us](https://www.magnetismsolutions.com/contact-us) to get the code.
 1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the alert.js functions.
 1. Add a reference to the alert.js web resource on your form or view (the other required files are loaded automatically).
    * For forms, this is simply added through the form properties.
