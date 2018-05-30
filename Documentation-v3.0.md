@@ -33,7 +33,7 @@
 1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
 
 # Base Alert object
-Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of alert. See each individual function for more information about which options are available for each. Options that are not available will be ignored.
+Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of alert. See each individual function for more information about which options are available for each. Options that are not available will be ignored, or may have unexpected results.
 ```javascript
 new Alert(options)
 ```
