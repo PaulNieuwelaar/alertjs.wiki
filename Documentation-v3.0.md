@@ -101,6 +101,11 @@ new Alert(options)
       true
       ```
 
+   * **allowDismiss**: bool. Specify whether to allow the user to dismiss/cancel the alert by clicking outside of the alert. If this is set to true, clicking anywhere outside of the alert will perform a 'hide' on the topmost alert, without firing any button callbacks. This performs similar to clicking the 'X' in the top right corner. By default, clicking outside of the alert will not close the alert, so to enable this for a specific alert, set this to true.
+      ```javascript
+      true
+      ```
+
    * **padding**: Number. Specify custom padding around the popup (in pixels). If not specified, or set to null, this will default to 20px for standard alerts, 30px for prompts, and 0px for iframes and web resources.
       ```javascript
       30
@@ -151,6 +156,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **width** (defaults to 500)
    * **height** (defaults to 250)
    * **preventCancel** (defaults to false)
+   * **allowDismiss** (defaults to false)
    * **padding** (defaults to 20)
    * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
@@ -206,6 +212,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **width** (defaults to 250)
    * **height** (defaults to 150)
    * **preventCancel** (defaults to true)
+   * **allowDismiss** (defaults to false)
    * **padding** (defaults to 20)
    * **id** (defaults to empty string)
 ### Example
@@ -233,6 +240,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **width** (defaults to 800)
    * **height** (defaults to 600)
    * **preventCancel** (defaults to false)
+   * **allowDismiss** (defaults to false)
    * **padding** (defaults to 0)
    * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
@@ -263,6 +271,10 @@ new Alert(options).showDialogProcess(dialogId, entityName, recordId, callback)
 See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
    * **width** (defaults to 800)
    * **height** (defaults to 600)
+   * **preventCancel** (defaults to false)
+   * **allowDismiss** (defaults to false)
+   * **padding** (defaults to 0)
+   * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
 ### Parameters
 **dialogId**
@@ -321,6 +333,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **width** (defaults to 800)
    * **height** (defaults to 600)
    * **preventCancel** (defaults to false)
+   * **allowDismiss** (defaults to false)
    * **padding** (defaults to 0)
    * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
@@ -352,6 +365,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **width** (defaults to 500)
    * **height** (defaults to 250)
    * **preventCancel** (defaults to false)
+   * **allowDismiss** (defaults to false)
    * **padding** (defaults to 30)
    * **fullscreen** (defaults to false)
    * **id** (defaults to empty string)
