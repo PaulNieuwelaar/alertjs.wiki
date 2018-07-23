@@ -345,7 +345,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
 "http://bing.com"
 ```
 **iframeContent**
-* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided.
+* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided. NOTE: This is not supported in IE/Edge.
 ```javascript
 "<p>This is inserted into the iframe document.</p>"
 ```
