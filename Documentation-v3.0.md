@@ -340,7 +340,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
    * **id** (defaults to empty string)
 ### Parameters
 **iframeUrl**
-* **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not.
+* **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. This parameter can be set to null if iframeContent is being set.
 ```javascript
 "http://bing.com"
 ```
