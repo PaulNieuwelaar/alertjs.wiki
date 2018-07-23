@@ -317,9 +317,9 @@ new Alert(options).showDialogProcess(dialogId, "account", recordId, callback);
 ```
 
 # showIFrame
-Use this method to display a URL inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
+Use this method to display a webpage or custom HTML inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
 ```javascript
-new Alert(options).showIFrame(iframeUrl)
+new Alert(options).showIFrame(iframeUrl, iframeContent)
 ```
 To access the iframe document, i.e. to get the values from inputs on the web page, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web page being displayed. Note that this is also the first parameter passed to your button callback functions. Cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to access its document via this method.
 
@@ -343,6 +343,11 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
 * **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not.
 ```javascript
 "http://bing.com"
+```
+**iframeContent**
+* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided.
+```javascript
+"<p>This is inserted into the iframe document.</p>"
 ```
 ### Example
 The following example displays a fullscreen iframe to bing.
