@@ -421,7 +421,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
          * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
          * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain 'id', 'name', and 'entityType'. Although this is an Array, only one lookup object is supported.
          * **entityTypes**: Array of Strings. The entity types to look up. E.g. ["contact"] for a contact lookup, or ["account", "contact"] for a customer lookup.
-         * **customFilters**: Array of Strings. Custom filters to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
+         * **customFilters**: Array of Strings. [Custom filters](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
       * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
 ```javascript
 [new Alert.Input({ label: "Name" }), new Alert.MultiLine({ label: "Details" })]
