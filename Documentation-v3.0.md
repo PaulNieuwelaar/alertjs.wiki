@@ -393,7 +393,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
             * **text**
             * **number**. Specify 'min' and 'max' etc using extraAttributes.
             * **date**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
-            * **datetime-local**. Does not display a date picker in Internet Explorer.
+            * **datetime-local**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
             * **radio**. Specify 'name' using extraAttributes.
             * **checkbox**
             * **file**. Specify 'multiple' using extraAttributes.
