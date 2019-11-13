@@ -392,7 +392,7 @@ See how to create the [Base Alert object](#base-alert-object) above for more inf
          * **type**: String. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
             * **text**
             * **number**. Specify 'min' and 'max' etc using extraAttributes.
-            * **date**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
+            * **date**. Does not display a date picker in Internet Explorer.
             * **datetime-local**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
             * **radio**. Specify 'name' using extraAttributes.
             * **checkbox**
