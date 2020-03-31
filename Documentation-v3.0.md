@@ -586,7 +586,8 @@ var errorTrace =
 var options = {
     id: "pluginError",
     title: "Error occurred during plugin execution",
-    message: new Alert().htmlEncode("Plugin stack trace:\n\n" + errorTrace),
+    message: "Plugin stack trace:",
+    content: new Alert().htmlEncode(errorTrace),
     icon:"ERROR",
     width: 620,
     height: 310
