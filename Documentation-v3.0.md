@@ -41,17 +41,17 @@ new Alert(options)
 ### Parameters
 **options**
 * **Type: Object.** An object containing all the options for displaying this alert. The object contains the following attributes:
-   * **title**: String. The main (large) text to display inside the message. 
+   * **title**: String. The main (large) text to display inside the message. This should not exceed a single line on the alert.
       ```javascript
       "Would you like to create a sale?"
       ```
 
-   * **message**: String. The sub-heading (smaller) text to display below the title. This should be no more than a couple of lines of text. 
+   * **message**: String. The sub-heading (smaller) text to display below the title. This should not exceed a single line on the alert. 
       ```javascript
       "This will create and open the new sale record."
       ```
 
-   * **content**: String. This displays directly below the message. This value accepts HTML, and also jQuery elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc. Note: use the htmlEncode function to display things like XML.
+   * **content**: String. This displays directly below the message. This value accepts HTML, and also jQuery elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc spanning multiple lines, displaying a scrollbar as needed. Note: use the htmlEncode function to display things like XML.
       ```javascript
       "This will create and open the new sale record."
       ```
