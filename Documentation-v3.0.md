@@ -1,8 +1,9 @@
+
 ### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
 
 # Contents
 * [Installation & Usage](#installation--usage)
-* [Base Alert object](#base-alert-object)
+* [Base Dialog object](#base-dialog-object)
 * [Adding additional options](#adding-additional-options)
 * **Functions:**
    * [show](#show)
@@ -10,14 +11,16 @@
    * [remove](#remove)
    * [showLoading](#showloading)
    * [showWebResource](#showwebresource)
-   * [showDialogProcess](#showdialogprocess)
    * [showIFrame](#showiframe)
    * [showPrompt](#showprompt)
    * [getIFrameWindow](#getiframewindow)
    * [getCrmWindow](#getcrmwindow)
    * [getPromptResponses](#getpromptresponses)
+       * [getValue](#getvalue)
+       * [getSelected](#getselected)
+       * [getData](#getdata)
    * [htmlEncode](#htmlencode)
-   * [Alert.$](#alert)
+   * [$ (jQuery)](#jquery)
    * [get](#get)
 * [Deprecated functions](#deprecated-functions)
 
@@ -29,48 +32,50 @@
    * For forms, this is simply added through the form properties.
    * For views, add a "JavaScript Function Action" to the "Command Actions" for your button command, calling the alert.js web resource, where the function is "isNaN" (without quotes). Using the Ribbon Workbench to edit the command is recommended.
 ![](https://user-images.githubusercontent.com/14048382/29434700-3c95a122-83f8-11e7-8f3b-ef00fcd1f19d.PNG)
-   * For Dynamics 365 v9, you can add this reference directly to your Web Resource as a dependency, which will automatically load the Alert.js file from wherever your web resource is used.
+   * For Dynamics 365 v9, you can add this reference directly to your Web Resource as a dependency, which will automatically load the Dialog.js file from wherever your web resource is used.
 1. Add a reference to your custom JavaScript web resource where you're making the calls to alert.js. This should be added after the reference to alert.js.
 1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
 
-# Base Alert object
-Create a new instance of an alert, passing in all the options required for the alert. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of alert. See each individual function for more information about which options are available for each. Options that are not available will be ignored, or may have unexpected results.
+* **Note**: The Microsoft AppSource approved version requires that the Dialog Builder custom control be added to each form that references/uses the alert.js JavaScript library (bound to a Two Options field). The AppSource solution can only be used from the context of a form (i.e. not from a view ribbon). The AppSource solution can be overwritten with the full solution downloaded from this project to restore the full functionality from views, and to remove the dependency on the custom control, however doing so will make the solution "unsupported" by Microsoft. More info on this can be found on the Dialog Builder AppSource product page.
+
+# Base Dialog object
+Create a new instance of a dialog, passing in all the options required for the dialog. This can then be used and reused with the supported functions, e.g. show(), hide(), etc. Not all options are available for all types of dialogs. See each individual function for more information about which options are available for each. Options that are not available will be ignored, or may have unexpected results.
 ```javascript
-new Alert(options)
+new Dialog(options)
 ```
 ### Parameters
 **options**
-* **Type: Object.** An object containing all the options for displaying this alert. The object contains the following attributes:
-   * **title**: String. The main (large) text to display inside the message. This should not exceed a single line on the alert.
+* **Type: Object.** An object containing all the options for displaying this dialog. The object contains the following attributes:
+   * **title**: String. The main (large) text to display inside the message. This should not exceed a single line on the dialog.
       ```javascript
       "Would you like to create a sale?"
       ```
 
-   * **message**: String. The sub-heading (smaller) text to display below the title. This should not exceed a single line on the alert. 
+   * **message**: String. The sub-heading (smaller) text to display directly below the title. This should not exceed a single line on the dialog. 
       ```javascript
       "This will create and open the new sale record."
       ```
 
-   * **content**: String. This displays directly below the message. This value accepts HTML, and also jQuery elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc spanning multiple lines, displaying a scrollbar as needed. Note: use the htmlEncode function to display things like XML.
+   * **content**: String or Element. This displays below the title, message, and icon, and fills the remaining space on the dialog (centered vertically). This value accepts HTML, and also jQuery elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc spanning multiple lines, displaying a scrollbar as needed. Note: use the htmlEncode function to display things like XML.
       ```javascript
       "This will create and open the new sale record."
       ```
 
-   * **buttons**: Array of Alert.Button objects. The buttons to display inside the alert. If this is set to null, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the alert can only be dismissed using the 'X' or the Alert.hide() function. Note: the default OK button is not displayed when using showIFrame or showWebResource.
+   * **buttons**: Array of Dialog.Button objects. The buttons to display inside the dialog. If this is set to null, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the dialog can only be dismissed using the 'X' or the [hide](#hide) function. Note: the default OK button is not displayed when using [showIFrame](#showiframe) or [showWebResource](#showwebresource).
       ```javascript
       [
-          new Alert.Button("Create Sale", createSaleFunction, true),
-          new Alert.Button("Not now")
+          new Dialog.Button("Create Sale", createSaleFunction, true),
+          new Dialog.Button("Not now")
       ]
       ```
-      * Each Alert.Button object should be created using the following properties:
-      * ```new Alert.Button(label, callback, setFocus, preventClose)```
+      * Each Dialog.Button object should be created using the following properties:
+      * ```new Dialog.Button(label, callback, setFocus, preventClose)```
          * **label (String)**: The text to display on the button.
-         * **callback (function)**: A custom function to call when the button is clicked. This function takes a single input parameter, which contains the prompt responses returned by [getPromptResponses](#getpromptresponses) when using [showPrompt](#showprompt), or the iFrame window returned by [getIFrameWindow](#getiframewindow) when using [showIFrame](#showiframe) and [showWebResource](#showwebresource). This function can be declared inline as a dynamic function. A callback is not required, as the button can still close the alert by default (unless you specify otherwise).
+         * **callback (function)**: A custom function to call when the button is clicked. This function takes a single input parameter, which contains the prompt responses returned by [getPromptResponses](#getpromptresponses) when using [showPrompt](#showprompt), or the iFrame window returned by [getIFrameWindow](#getiframewindow) when using [showIFrame](#showiframe) and [showWebResource](#showwebresource). This function can be declared inline as a dynamic function. A callback is not required, as the button can still close the dialog by default (unless you specify otherwise).
          * **setFocus (bool)**: Specify whether this button should have focus set to it by default, i.e. to allow pressing 'enter' to fire the button command. If there is only one button, focus is automatically set to the button, unless you explicitly set this to false. Buttons with setFocus set to true will display as a 'blue' primary button.
-         * **preventClose (bool)**: Specify whether this button should not close the alert after executing the callback function. By default, if this value is not specified, the alert will be automatically closed after clicking the button. Set this to true if you want to keep the alert open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the alert.
+         * **preventClose (bool)**: Specify whether this button should not close the dialog after executing the callback function. By default, if this value is not specified, the dialog will be automatically closed after clicking the button. Set this to true if you want to keep the dialog open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the dialog.
 
-   * **icon**: String. The icon to display beside the message.
+   * **icon**: String. The icon to display beside the message. This can display a static icon by passing in one of the values below, or a custom image can be displayed by passing in a full URL to an image, or a relative URL to a web resource etc.
       * **ERROR**: Message will display an error icon.
       * **WARNING**: Message will display a warning icon.
       * **INFO**: Message will display an info icon.
@@ -78,176 +83,184 @@ new Alert(options)
       * **QUESTION**: Message will display a question mark icon.
       * **LOADING**: Message will display a CRM loading spinner icon.
       * **SEARCH**: Message will display a search icon.
+      * **/WebResources/mag_icon.svg**: Message will display a custom image web resource.
       ```javascript
       "QUESTION"
       ```
 
-   * **width**: Number. The width of the dialog in pixels. If not specified, this will default to 500px.
+   * **width**: Number or String. The width of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 500px.
       ```javascript
       500
       ```
 
-   * **height**: Number. The height of the dialog in pixels. If not specified, this will default to 250px. If the specified height is greater than 250, the message and icon will align to the top of the alert, which is useful for displaying larger messages or trace logs etc. Otherwise, if the height is 250 or less, the message and icon will align in the middle of the alert, which is best used for simple 1-2 line messages. In either case, if the message content exceeds the height of the alert, a scroll bar will be added allowing the user to read the whole message, and copy the content if needed.
+   * **height**: Number or String. The height of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 250px. If the message content exceeds the height of the dialog, a scroll bar will be added allowing the user to read the whole message, and copy the content if needed.
       ```javascript
       250
       ```
 
-   * **baseUrl**: String. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
-      ```javascript
-      "http://server/org"
-      ```
-
-   * **preventCancel**: bool. Specify whether the 'X' to close the alert should be hidden, preventing the user from closing the alert without using one of the specified buttons. By default the 'X' will be displayed, so to hide the 'X', set this to true.
+   * **preventCancel**: bool. Specify whether the 'X' to close the dialog should be hidden, preventing the user from closing the dialog without using one of the specified buttons. By default the 'X' will be displayed, so to hide the 'X', set this to true.
       ```javascript
       true
       ```
 
-   * **allowDismiss**: bool. Specify whether to allow the user to dismiss/cancel the alert by clicking outside of the alert. If this is set to true, clicking anywhere outside of the alert will perform a 'hide' on the topmost alert, without firing any button callbacks. This performs similar to clicking the 'X' in the top right corner. By default, clicking outside of the alert will not close the alert, so to enable this for a specific alert, set this to true.
+   * **allowDismiss**: bool. Specify whether to allow the user to dismiss/cancel the dialog by clicking outside of the dialog. If this is set to true, clicking anywhere outside of the dialog will perform a 'hide' on the topmost dialog, without firing any button callbacks. This performs similar to clicking the 'X' in the top right corner. By default, clicking outside of the dialog will not close the dialog, so to enable this for a specific dialog, set this to true.
       ```javascript
       true
       ```
 
-   * **padding**: Number. Specify custom padding around the popup (in pixels). If not specified, or set to null, this will default to 20px for standard alerts, 30px for prompts, and 0px for iframes and web resources.
+   * **padding**: Number or String. Specify custom padding around the popup in pixels, or as a CSS string (e.g. "20px" or "10px 20px"). If not specified, or set to null, this will default to 20px for standard dialogs and prompts, and 10px for iframes and web resources.
       ```javascript
-      30
+      20
       ```
 
-   * **fullscreen**: bool. Setting this to true will cause the alert to expand to 100% of the available screen size. This overrides the width and height properties.
+   * **fullscreen**: bool. Setting this to true will cause the dialog to expand to 100% of the available screen size. This overrides the width and height properties.
       ```javascript
       true
       ```
 
-   * **id**: String. Set a custom ID to allow you to stack multiple alerts without the previous being overwritten.
+   * **color**: String. Set the primary color of the title and buttons. This should be a hex code, but other valid CSS color strings are accepted. If not specified, this will default to the CRM theme's main color.
       ```javascript
-      "saleAlert"
+      "#666666"
+      ```
+
+   * **id**: String. Set a custom ID to allow you to stack multiple dialogs without the previous being overwritten.
+      ```javascript
+      "saleDialog"
+      ```
+
+   * **jQuery**: JQuery object. Sets the global jQuery reference to be used by all dialogs. If not set, the window/parent jQuery reference will be used.
+      ```javascript
+      window.jQuery || window.$
       ```
 
 # Adding additional options
-Once you've created a new Alert(), you can add additional options at any time, and then show the alert again to use the additional options. Each of the 'options' attributes can also be used as a function on the base Alert object. These should be added before calling .show() etc, and can be chained together.
+Once you've created a new Dialog() object, you can add additional options at any time. Each of the 'options' attributes can also be used as a function on the base Dialog object. These will automatically update the values on a dialog that has already been shown, and can be chained together.
 E.g.:
 ```javascript
-new Alert({ title: "Create new sale", message: "This will create the new sale record." }).show();
+new Dialog({ title: "Create new sale", message: "This will create the new sale record." }).show();
 ```
 is the same as:
 ```javascript
-new Alert().title("Create new sale").message("This will create the new sale record.").show();
+new Dialog().title("Create new sale").message("This will create the new sale record.").show();
 ```
 which is also the same as:
 ```javascript
-var saleAlert = new Alert({ title: "Create new sale"}).show();
-saleAlert.message("This will create the new sale record.");
-saleAlert.show();
+var dialog = new Dialog({ title: "Create new sale"}).show();
+dialog.message("This will create the new sale record.");
 ```
-This can be useful when creating multi-page prompts, for example, to maintain a base alert object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Alert object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .hide(), etc.
+This can be useful when creating multi-page prompts, for example, to maintain a base dialog object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Dialog object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .hide(), etc.
 
 # show
 Use this method to show a light-box message. This can be called from a form, view, or anywhere that supports JavaScript. As of version 2.0, the unsupported CRM light-box is no longer being used. Instead a custom dialog is displayed, 100% contained within the solution, meaning the lightbox displays seamlessly on any browser.
 ```javascript
-new Alert(options).show()
+new Dialog(options).show()
 ```
-![](https://user-images.githubusercontent.com/14048382/38449565-a4a8bcf4-3a64-11e8-9ec0-7de9789e41ea.PNG)
+![](https://user-images.githubusercontent.com/14048382/86215947-5eb99100-bbd1-11ea-9475-d881b24a7e25.png)
 
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **title** (defaults to empty string)
-   * **message** (defaults to empty string)
-   * **content** (defaults to empty string)
-   * **buttons** (defaults to a single "OK" button)
-   * **icon** (defaults to null, i.e. no icon)
-   * **width** (defaults to 500)
-   * **height** (defaults to 250)
-   * **preventCancel** (defaults to false)
-   * **allowDismiss** (defaults to false)
-   * **padding** (defaults to 20)
-   * **fullscreen** (defaults to false)
-   * **id** (defaults to empty string)
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **title** (defaults to ```""```, i.e. empty string)
+   * **message** (defaults to ```""```, i.e. empty string)
+   * **content** (defaults to ```""```, i.e. empty string)
+   * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
+   * **icon** (defaults to ```null```, i.e. no icon)
+   * **width** (defaults to ```500```)
+   * **height** (defaults to ```250```)
+   * **preventCancel** (defaults to ```false```)
+   * **allowDismiss** (defaults to ```false```)
+   * **padding** (defaults to ```20```)
+   * **fullscreen** (defaults to ```false```)
+   * **color** (defaults to the CRM theme main color)
+   * **id** (defaults to ```""```, i.e. empty string)
 ### Example
-The following example displays an alert with a custom id, title, and message.
+The following example displays a dialog with a custom id, title, and message.
 ```javascript
 var options = { id: "newSale", title: "Create new sale", message: "This will create a new sale" };
-new Alert(options).show();
+new Dialog(options).show();
 ```
 
 # hide
-Use this method to manually hide the alert from code. This is useful if you have a background process running which once completed, will automatically close the alert. This is the default behaviour when closing an alert using the 'X' or by using a button.
+Use this method to manually hide the dialog from code. This is useful if you have a background process running which once completed, will automatically close the dialog. This is the default behavior when closing a dialog using the 'X' or by using a button.
 ```javascript
-new Alert(options).hide()
+new Dialog(options).hide()
 ```
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **id** (defaults to empty string)
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **id** (defaults to ```""```, i.e. empty string)
 ### Example
-The following code sample hides an alert with the id "newSale".
+The following code sample hides a dialog with the id "newSale".
 ```javascript
 var options = { id: "newSale" };
-new Alert(options).hide();
+new Dialog(options).hide();
 ```
 
 # remove
-Use this method to completely remove the alert from the document. By default alerts are only hidden when closed, and will remain in the DOM. Use this function to completely remove it once you're done accessing any information from the alert.
+Use this method to completely remove the dialog from the document. By default dialogs are only hidden when closed, and will remain in the DOM. Use this function to completely remove it once you're done accessing any information from the dialog.
 ```javascript
-new Alert(options).remove()
+new Dialog(options).remove()
 ```
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **id** (defaults to empty string)
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **id** (defaults to ```""```, i.e. empty string)
 ### Example
-The following code sample removes an alert with the id "newSale".
+The following code sample removes an dialog with the id "newSale".
 ```javascript
 var options = { id: "newSale" };
-new Alert(options).remove();
+new Dialog(options).remove();
 ```
 
 # showLoading
-Use this method to display a small loading spinner with the text "Loading...". This is just a simple wrapper for the Alert.show method with a few standardised defaults, making it easier to reuse when needing to display a loading message.
+Use this method to display a small loading spinner with the text "Loading...". This is just a simple wrapper for the Dialog.show method with a few standardised defaults, making it easier to reuse when needing to display a loading message.
 ```javascript
-new Alert(options).showLoading()
+new Dialog(options).showLoading()
 ```
-![](https://user-images.githubusercontent.com/14048382/38449563-a42e1c6a-3a64-11e8-9755-945c3bc7e2ed.PNG)
+![](https://user-images.githubusercontent.com/14048382/86215937-5bbea080-bbd1-11ea-9976-3212b3e4673d.png)
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **title** (defaults to "Loading...")
-   * **message** (defaults to empty string)
-   * **buttons** (defaults to [] - i.e. none)
-   * **icon** (defaults to "LOADING")
-   * **width** (defaults to 250)
-   * **height** (defaults to 150)
-   * **preventCancel** (defaults to true)
-   * **allowDismiss** (defaults to false)
-   * **padding** (defaults to 20)
-   * **id** (defaults to empty string)
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **title** (defaults to ```"Loading..."```)
+   * **message** (defaults to ```""```, i.e. empty string)
+   * **buttons** (defaults to ```[]```, i.e. none)
+   * **icon** (defaults to ```"LOADING"```)
+   * **width** (defaults to ```250```)
+   * **height** (defaults to ```150```)
+   * **preventCancel** (defaults to ```true```)
+   * **allowDismiss** (defaults to ```false```)
+   * **padding** (defaults to ```20```)
+   * **color** (defaults to the CRM theme main color)
+   * **id** (defaults to ```""```, i.e. empty string)
 ### Example
 The following example displays a default loading spinner with a custom id.
 ```javascript
 var options = { id: "loading" };
-new Alert(options).showLoading();
+new Dialog(options).showLoading();
 ```
 
 # showWebResource
-Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Alert.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Alert.show function. NOTE: If you're wanting to capture input from a user, consider using [showPrompt](#showprompt).
+Use this method to display an HTML web resource inside a light-box. The URL of the web resource is generated and then passed into the Dialog.showIFrame function, which creates an iframe to the web resource. You can also optionally add custom titles, buttons, and padding, just like the standard Dialog.show function. NOTE: If you're wanting to capture input from a user, consider using [showPrompt](#showprompt).
 ```javascript
-new Alert(options).showWebResource(webResourceName)
+new Dialog(options).showWebResource(webResourceName)
 ```
 To access the web resource document, i.e. to get the values from inputs on the web resource, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web resource being displayed. Note that this is also the first parameter passed to your button callback functions.
 
 To access CRM components from inside the web resource document, i.e. to execute some other form logic on click of a button inside your web resource, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web resource. This allows you to call other functions, or access form fields directly from within the web resource.
 
-![](https://user-images.githubusercontent.com/14048382/38449566-a4d97d6c-3a64-11e8-8ab6-3db52f924ed7.PNG)
+![](https://user-images.githubusercontent.com/14048382/86216172-b3f5a280-bbd1-11ea-899f-d03817619408.png)
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **title** (defaults to empty string)
-   * **message** (defaults to empty string)
-   * **buttons** (defaults to [] - i.e. none)
-   * **width** (defaults to 800)
-   * **height** (defaults to 600)
-   * **preventCancel** (defaults to false)
-   * **allowDismiss** (defaults to false)
-   * **padding** (defaults to 0)
-   * **fullscreen** (defaults to false)
-   * **id** (defaults to empty string)
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **title** (defaults to ```""```, i.e. empty string)
+   * **message** (defaults to ```""```, i.e. empty string)
+   * **buttons** (defaults to ```[]``` - i.e. none)
+   * **width** (defaults to ```800```)
+   * **height** (defaults to ```600```)
+   * **preventCancel** (defaults to ```false```)
+   * **allowDismiss** (defaults to ```false```)
+   * **padding** (defaults to ```10```)
+   * **fullscreen** (defaults to ```false```)
+   * **color** (defaults to the CRM theme main color)
+   * **id** (defaults to ```""```, i.e. empty string)
 ### Parameters
 **webResourceName**
-* **Type: String.** The schema name of the HTML web resource to display inside the alert. Additional query string parameters can be added to the webResourceName to pass values to the web resource (must be added to the Data query string).
+* **Type: String.** The schema name of the HTML web resource to display inside the dialog. Additional query string parameters can be added to the webResourceName to pass values to the web resource (must be added to the Data query string).
 ```javascript
 "new_/html/tester.html?Data=" + encodeURIComponent("someVar1=1&someVar2=2")
 ```
@@ -258,18 +271,454 @@ var buttonCallback = function(context) {
     alert(context.document.getElementById("someinput").value);
 };
 
-var options = { fullscreen: true, buttons: [ new Alert.Button("OK", buttonCallback) ] };
-new Alert(options).showWebResource("new_/html/tester.html");
+var options = { fullscreen: true, buttons: [ new Dialog.Button("OK", buttonCallback) ] };
+new Dialog(options).showWebResource("new_/html/tester.html");
 ```
 
-# showDialogProcess
+# showIFrame
+Use this method to display a webpage or custom HTML inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
+```javascript
+new Dialog(options).showIFrame(iframeUrl, iframeContent)
+```
+To access the iframe document, i.e. to get the values from inputs on the web page, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web page being displayed. Note that this is also the first parameter passed to your button callback functions. Cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to access its document via this method.
+
+To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
+
+![](https://user-images.githubusercontent.com/14048382/86215927-595c4680-bbd1-11ea-9fd7-91edc56f24cd.png)
+### Options
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **title** (defaults to ```""```, i.e. empty string)
+   * **message** (defaults to ```""```, i.e. empty string)
+   * **buttons** (defaults to ```[]```, i.e. none)
+   * **width** (defaults to ```800```)
+   * **height** (defaults to ```600```)
+   * **preventCancel** (defaults to ```false```)
+   * **allowDismiss** (defaults to ```false```)
+   * **padding** (defaults to ```10```)
+   * **fullscreen** (defaults to ```false```)
+   * **color** (defaults to the CRM theme main color)
+   * **id** (defaults to ```""```, i.e. empty string)
+### Parameters
+**iframeUrl**
+* **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. This parameter can be set to null if iframeContent is being set.
+```javascript
+"http://bing.com"
+```
+**iframeContent**
+* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided. NOTE: This is not supported in IE/Edge.
+```javascript
+"<p>This is inserted into the iframe document.</p>"
+```
+### Example
+The following example displays a fullscreen iframe to bing.
+```javascript
+var options = { id: "bingFrame", fullscreen: true };
+new Dialog(options).showIFrame("https://bing.com");
+```
+
+# showPrompt
+Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses), or using the first parameter inside the button callback, and then use those values to continue processing.
+```javascript
+new Dialog(options).showPrompt(fields)
+```
+![](https://user-images.githubusercontent.com/14048382/86215854-3a5db480-bbd1-11ea-9189-f83d34f5b53b.png)
+### Options
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **title** (defaults to ```""```, i.e. empty string)
+   * **message** (defaults to ```""```, i.e. empty string)
+   * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
+   * **icon** (defaults to ```null```, i.e. no icon)
+   * **width** (defaults to ```500```)
+   * **height** (defaults to ```250```)
+   * **preventCancel** (defaults to ```false```)
+   * **allowDismiss** (defaults to ```false```)
+   * **padding** (defaults to ```20```)
+   * **fullscreen** (defaults to ```false```)
+   * **color** (defaults to the CRM theme main color)
+   * **id** (defaults to ```""```, i.e. empty string)
+### Parameters
+**fields** (defaults to ```[new Dialog.Input()]```, i.e. a single text input)
+* **Type: Array of Objects.** The fields to display inside the prompt. Each type of field is constructed differently.
+   * **new Dialog.Group(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the group.
+         * **inline**: bool. Sets the label to be aligned above the group (like a section), or beside the group inline (like a field). Defaults to ```false```.
+         * **fields**: Array of Objects. The fields to display inside the group. These fields are created exactly as above.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
+   * **new Dialog.Input(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
+         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: The default value for the input. The type of object depends on the 'type' used for this input. E.g. 'number' takes a Number, 'date' and 'datetime-local' take a Date object, 'text' takes a String, and 'radio' or 'checkbox' take a bool.
+         * **type**: String. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
+            * **text**
+            * **number**. Specify 'min' and 'max' etc using extraAttributes.
+            * **date**. Does not display a date picker in Internet Explorer.
+            * **datetime-local**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
+            * **radio**. Specify 'name' using extraAttributes.
+            * **checkbox**
+            * **file**. Specify 'multiple' using extraAttributes.
+            * **range**
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
+   * **new Dialog.MultiLine(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
+         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: String. The default value for the text area.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the text area. This can include things like: ```{ maxlength: 200 }``` to set a max length on the text area. Or ```{ style: "height: 200px" }``` to set a custom height for the text area.
+   * **new Dialog.OptionSet(options, extraAttributes)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the option set will be displayed without a label.
+         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: Number, String, or Array of Strings. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
+         * **options**: Array of Objects. The options to display in the option set. This value uses the same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
+            * **text**. String. The text to display in the option set for this option.
+            * **value**. Number or String. The value returned if this option is selected. Options with a value of ```-1``` (as a number) or ```"null"``` (as a string) will be ignored. Options with a value of ```""``` (empty string) will return a null value if selected.
+            * **title**. String. The text to display in the tooltip when hovering over the option. If not specified, this will default to the option 'text'.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
+   * **new Dialog.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
+         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain '```id```', '```name```', and '```entityType'```. Although this is an Array, only one lookup object is supported.
+         * **entityTypes**: Array of Strings. The entity types to look up. E.g. ```["contact"]``` for a contact lookup, or ```["account", "contact"]``` for a customer lookup.
+         * **disableMru**: bool. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
+         * **filters**: Array of Objects. Used to filter the lookup results. Each object in the array contains the following attributes:
+            * **filterXml**: String. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
+            * **entityLogicalName**: String. The entity type to apply this filter to.
+      * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
+```javascript
+[new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
+```
+### Example
+The following example displays a prompt with 2 fields, and accesses the values in the button callback.
+```javascript
+var options = {
+    id: "promptExample",
+    buttons: [new Dialog.Button("OK", function(results) {
+        var subscribe = results[0].value;
+        var details = results[1].value;
+
+        alert("Subscribe: " + subscribe);
+        alert("Details: " + details);
+    })]
+};
+
+var dialogBase = new Dialog(options);
+dialogBase.showPrompt([
+    new Dialog.Input({ label: "Subscribe", type: "checkbox" }),
+    new Dialog.MultiLine({ label: "Details" })
+]);
+```
+
+# getIFrameWindow
+Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
+```javascript
+new Dialog(options).getIFrameWindow()
+```
+### Options
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **id** (defaults to ```""```, i.e. empty string)
+### Return type
+* **Type: window object.** The window representing the current iFrame being displayed in the light-box. If no iFrames are available, this will return null.
+### Example
+The following example displays a web resource, and gets the iframe window in the button callback.
+```javascript
+var options = { id: "webResource" };
+var dialogBase = new Dialog(options);
+
+var buttonCallback = function (context) {
+    var iframeWindow = dialogBase.getIFrameWindow(); // This is the same as the context parameter
+    alert(iframeWindow.document.getElementById("somefield").value);
+};
+
+dialogBase.buttons([new Dialog.Button("OK", buttonCallback)]);
+dialogBase.showWebResource("new_/html/tester.html");
+```
+
+# getCrmWindow
+This method gives you context of the CRM form (or client API wrapper if turbo forms are enabled). This allows you to access CRM functions, and your own custom JavaScript libraries from inside iFrame dialogs. From inside a web resource, for example, you can call ```new parent.Dialog().getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
+```javascript
+new Dialog().getCrmWindow()
+```
+### Return type
+* **Type: window object.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
+### Example
+```javascript
+var crmWindow = new parent.Dialog().getCrmWindow();
+
+crmWindow.Xrm.Page.getAttribute("name").setValue("something")
+```
+
+# getPromptResponses
+This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed. This value is also returned as the first parameter of each button callback when using [showPrompt](#showprompt).
+```javascript
+new Dialog(options).getPromptResponses()
+```
+### Options
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **id** (defaults to ```""```, i.e. empty string)
+### Return type
+* **Type: Array of Objects.** The responses from all fields on a prompt. Each object consists of an '```id```' and a '```value```'. Each response is returned in the same order as it is added to the prompt, so they can be accessed by their index in the array or by checking their 'id' attribute.
+   * **id (String)**: The 'id' exactly matches the 'id' given to the field when creating the prompt. If no 'id' was specified on the field, this will be an empty string.
+   * **value**: The 'value' represents the field value. This is different depending on the type of field used. Empty values will become '```null```'.
+      * **Dialog.Group**: Returns an Array of Objects. This contains all the fields within this group. Each object follows the same structure as above, consisting of an '```id```' and '```value```'.
+      * **Dialog.Input**: The value returned will depend on the HTML input 'type' used. The following values will be returned for different HTML input types.
+         * **text**: Returns a String.
+         * **date**: Returns a Date.
+         * **datetime-local**: Returns a Date.
+         * **radio**: Returns a bool. Returns true if checked, otherwise false.
+         * **checkbox**: Returns a bool. Returns true if checked, otherwise false.
+         * **number**: Returns a Number.
+         * **range**: Returns a Number.
+         * **file**: Returns an Array of File Objects. Returns the data for the uploaded file(s). Each file object has the following attributes:
+            * **lastModified**: Number. The last modified time of the file in milliseconds.
+            * **name**: String. The file name.
+            * **size**: Number. The file size in bytes.
+            * **type**: String. The file type, e.g. "text/plain".
+            * **value**: String. The file contents in base64.
+      * **Dialog.OptionSet**: Returns a Number, String, or Array of Strings. This is the value from the selected option(s). If this is numeric, it will return a Number, otherwise a String. If the 'multiple' attribute is added to the field, this will return an Array of the selected options as Strings.
+      * **Dialog.Lookup**: Returns an Array of Lookup Objects. This returns the same structure as a CRM lookup using .getValue(). The lookup object consists of a '```name```', '```id```', and ```'entityType```'.
+      * **Dialog.MultiLine**: Returns a String.
+
+### Example
+The following example displays a prompt with 2 fields, and accesses the values in the button callback.
+```javascript
+var options = {
+    id: "promptExample",
+    buttons: [new Dialog.Button("OK", function(results) {
+        var responses = dialogBase.getPromptResponses(); // This is exactly the same as 'results'
+
+        var subscribe = responses[0].value;
+        var details = responses[1].value;
+
+        alert("Subscribe: " + subscribe);
+        alert("Details: " + details);
+    })]
+};
+
+var dialogBase = new Dialog(options);
+dialogBase.showPrompt([
+    new Dialog.Input({ id: "subscribe", label: "Subscribe", type: "checkbox" }),
+    new Dialog.MultiLine({ id: "details", label: "Details" })
+]);
+```
+
+# PromptResponses Extensions
+## getValue
+This extension method gets the ```value``` of a prompt response by specifying the field ```id``` (string) or index (number).
+```javascript
+responses.getValue(id)
+```
+### Parameters
+**id**
+* **Type: String or Number.** The 'id' (string) relating to a field/group within the array of prompt fields. Or the index (number) of a field/group within the array of prompt fields.
+```javascript
+"name"
+```
+### Return Type
+* Returns the ```value``` of the selected field. This is different depending on the type of field used. See [getPromptResponses](#getpromptresponses) for the different types of values that can be returned.
+```javascript
+"Value from a text Input or MultiLine"
+```
+### Example
+```javascript
+var responses = dialogBase.getPromptResponses();
+
+var subscribe = responses.getValue("subscribe"); // By field id
+var details = responses.getValue(1); // By array index
+```
+## getSelected
+This extension method gets the ```id``` of all fields within the prompt response array which have a ```true``` value. Used to get just the selected field(s) from a group of radio or checkbox fields.
+```javascript
+responses.getSelected();
+```
+### Return Type
+* **Type: Array of Strings.** The ```id```'s of any fields within the array of prompt responses which have a ```true``` value. Returns ```""``` (empty string) for any fields with no ```id```.
+```javascript
+["news","email","tips"]
+```
+### Example
+```javascript
+var options = {
+    id: "promptExample",
+    buttons: [new Dialog.Button("OK", function(results) {
+        var subsGroup = results.getValue("subs"); // The group of checkboxes
+        var checked = subsGroup.getSelected(); // ["news","email","tips"] (if checked)
+
+        alert("Selected: " + checked);
+    })]
+};
+
+var dialogBase = new Dialog(options);
+dialogBase.showPrompt([
+    new Dialog.Group({ id: "subs", label: "Subscriptions", fields: [
+            new Dialog.Input({ id: "news", type: "checkbox", label: "Newsletter" }),
+            new Dialog.Input({ id: "email", type: "checkbox", label: "Emails" }),
+            new Dialog.Input({ id: "tips", type: "checkbox", label: "Tips" })]
+    })
+]);
+```
+## getData
+This extension method converts the prompt responses array into an object structure using the field ```id``` as the property name (or the ```index``` prefixed with an underscore, e.g. ```_0``` if the field has no ```id```), and the field ```value``` as the property value. This structure can be used with HTTP requests or with Power Automate to create strongly typed properties and values.
+```javascript
+responses.getData()
+```
+### Return Type
+* **Type: Object.** Returns an object containing each of the fields in the prompt responses array as a property. Each property will be named using the ```id``` of the field if specified, or by its index prefixed with an underscore, e.g. ```_0```.
+```javascript
+{ subscribe: true, details: "Details about the record" }
+```
+### Example
+```javascript
+var dialogBase = new Dialog().showPrompt([
+    new Dialog.Input({ id: "subscribe", label: "Subscribe", type: "checkbox" }),
+    new Dialog.MultiLine({ id: "details", label: "Details" })
+]);
+
+var responses = dialogBase.getPromptResponses();
+var responseObject = responses.getData(); // { subscribe: false, details: null }
+
+alert("Subscribe: " + responseObject.subscribe);
+alert("Details: " + responseObject.details);
+```
+
+# htmlEncode
+Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the dialog message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the dialog. The returned value should then be passed to the 'message' of the Dialog.show method.
+  
+NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
+```javascript
+new Dialog().htmlEncode(text)
+```
+![](https://user-images.githubusercontent.com/14048382/86215773-1b5f2280-bbd1-11ea-848b-008409f8e9b7.png)
+### Parameters
+**text**
+* **Type: String.** The text to encode, e.g. a trace log.
+```javascript
+"  <InnerFault>\n" +
+"    <ErrorCode>-2147220969</ErrorCode>\n" +
+"    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
+"    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
+"    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
+"    <InnerFault i:nil=\"true\" />\n" +
+"    <TraceText i:nil=\"true\" />\n" +
+"  </InnerFault>"
+```
+### Return type
+* **Type: String.** The text passed into the method, with all HTML tags encoded, including line breaks and spacing.
+```javascript
+"&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
+```
+### Example
+The following example encodes a plugin trace log containing XML markup, line breaks, and spacing, and then displays it in the message of an dialog.
+```javascript
+var errorTrace = 
+    "  <InnerFault>\n" +
+    "    <ErrorCode>-2147220969</ErrorCode>\n" +
+    "    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
+    "    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
+    "    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
+    "    <InnerFault i:nil=\"true\" />\n" +
+    "    <TraceText i:nil=\"true\" />\n" +
+    "  </InnerFault>";
+
+var options = {
+    id: "pluginError",
+    title: "Error occurred during plugin execution",
+    message: "Plugin stack trace:",
+    content: new Dialog().htmlEncode(errorTrace),
+    icon:"ERROR",
+    width: 620,
+    height: 310
+};
+
+new Dialog(options).show();
+```
+
+# $ (jQuery)
+This method acts as a wrapper for jQuery, which can be used to access elements from a Dialog, e.g. prompt fields. This can be used from a Dialog object ```yourDialog.$("jquery-selector")``` which automatically sets the jQuery context to the dialog being used, or as a static function ```Dialog.$("jquery-selector")``` which will default to the top Dialog context, which will apply to all dialogs being displayed at the time.
+```javascript
+Dialog.$(selector, context)
+```
+### Parameters
+**selector**
+* **Type: String.** The jQuery selector expression to use. This works exactly the same as the selectors for jQuery normally.
+```javascript
+"#someInput"
+```
+**context**
+* **Type: Element or jQuery object.** An optional parameter to filter the selector to within a certain context, i.e. a particular dialog. This works exactly the same as the second context parameter for jQuery normally. The context can be set to a specific dialog using the [.get()](#get) function, and is automatically set to the current dialog when used from a Dialog object. 
+```javascript
+new Dialog({ id: "someDialog" }).get()
+```
+### Return type
+* **Type: jQuery object.** The jQuery object containing the results of the selector query. This is exactly the same as what jQuery normally returns.
+### Example
+The following example gets the jQuery object for a dialog, and uses it to access the content of the dialog to add an onchange event to one of the inputs.
+```javascript
+var options = { id: "promptExample" };
+var dialogBase = new Dialog(options);
+dialogBase.showPrompt([new Dialog.Input({ id: "inputExample" })]);
+
+var $inputExample = dialogBase.$("#inputExample input");
+$inputExample.on("change", function() { alert(this.value); });
+```
+
+# get
+This method gets the jquery object for this dialog - used for accessing specific inner elements when multiple dialogs are displayed. This must be called after showing the dialog. Note: Using the $ function from a Dialog object will automatically scope to that dialog, e.g. ```yourDialog.$("jquery-selector")```.
+```javascript
+new Dialog(options).get()
+```
+### Options
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
+   * **id** (defaults to ```""```, i.e. empty string)
+### Return type
+* **Type: jQuery object.** The jQuery object wrapper for a particular dialog being displayed.
+### Example
+The following example gets the jQuery object for a dialog, and uses it to access the content of the dialog to add an onchange event to one of the inputs.
+```javascript
+var options = { id: "promptExample" };
+var dialogBase = new Dialog(options);
+dialogBase.showPrompt([new Dialog.Input({ id: "inputExample" })]);
+
+var $dialog = dialogBase.get();
+var $inputExample = Dialog.$("#inputExample input", $dialog);
+$inputExample.on("change", function() { alert(this.value); });
+```
+
+# Deprecated functions
+## Alert.show(), Alert.hide(), etc
+Version 3.0 has deprecated the old functions for creating dialogs, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward, e.g. using ```new Alert({ title: "Create sale", message: "This will create a sale" }).show();```.
+
+## Alert namespace (renamed to Dialog)
+Version 3.1 has replaced the Alert namespace with Dialog. The Alert namespace will continue to be supported for backwards compatability, but will simply reference the Dialog namespace. Existing code does not need to be updated, but going forward Dialog should be used instead of Alert, e.g. ```new Dialog({ title: "Create sale", message: "This will create a sale" }).show();```.
+
+## baseUrl Dialog option
+baseUrl is no longer required as this should always be automatically obtained from the form context. This option will still exist for backwards compatability, or in the rare scenarios where it is not obtainable from the form context.
+   * **baseUrl**: String. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
+      ```javascript
+      "http://server/org"
+      ```
+
+## customFilters Lookup option
+customFilters has been deprecated by Microsoft in Dynamics 365 online v9.1+. This will still be supported for backawards compatability (however doesn't work in the Unified Interface anyway). The new ```filters``` Lookup option should be used instead.
+* **customFilters**: Array of Strings. [Custom filters](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
+
+## showDialogProcess
+Version 3.1 has deprecated the showDialogProcess function, as showPrompt provides similar functionality, and is much more supported.
+
 Use this method to display a CRM dialog process inside a light-box. The URL of the dialog process is generated and then passed into the showIFrame function, which creates an iframe to the dialog process. You can also optionally specify a callback function which will execute when the dialog is completed or cancelled, allowing you to refresh the form for example.
 ```javascript
-new Alert(options).showDialogProcess(dialogId, entityName, recordId, callback)
+new Dialog(options).showDialogProcess(dialogId, entityName, recordId, callback)
 ```
 ![](https://user-images.githubusercontent.com/14048382/29437174-4e98e4d2-8403-11e7-95f0-c0f911639925.png)
 ### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
+See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
    * **width** (defaults to 800)
    * **height** (defaults to 600)
    * **preventCancel** (defaults to false)
@@ -313,340 +762,5 @@ var callback = function() {
 };
 
 var options = { id: "dialogProcess" };
-new Alert(options).showDialogProcess(dialogId, "account", recordId, callback);
+new Dialog(options).showDialogProcess(dialogId, "account", recordId, callback);
 ```
-
-# showIFrame
-Use this method to display a webpage or custom HTML inside a light-box, via an iFrame. You can also optionally add custom titles, buttons, and padding, just like the standard show function.
-```javascript
-new Alert(options).showIFrame(iframeUrl, iframeContent)
-```
-To access the iframe document, i.e. to get the values from inputs on the web page, you can make a call to [getIFrameWindow](#getiframewindow). This allows you to access any elements inside the web page being displayed. Note that this is also the first parameter passed to your button callback functions. Cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to access its document via this method.
-
-To access CRM components from inside the iframe document, i.e. to execute some other form logic on click of a button inside your web page, you can make a call to [getCrmWindow](#getcrmwindow) from anywhere inside the web page. This allows you to call other functions, or access form fields directly from within the iframe document. Note that cross-domain scripting is not allowed, so the web page being displayed in the iframe must be on the same domain as CRM for you to call into CRM from its document.
-
-![](https://user-images.githubusercontent.com/14048382/38449648-c77fe134-3a65-11e8-9520-9a9fc7648006.PNG)
-### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **title** (defaults to empty string)
-   * **message** (defaults to empty string)
-   * **buttons** (defaults to [] - i.e. none)
-   * **width** (defaults to 800)
-   * **height** (defaults to 600)
-   * **preventCancel** (defaults to false)
-   * **allowDismiss** (defaults to false)
-   * **padding** (defaults to 0)
-   * **fullscreen** (defaults to false)
-   * **id** (defaults to empty string)
-### Parameters
-**iframeUrl**
-* **Type: String.** The URL of the webpage to display inside the light-box. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. This parameter can be set to null if iframeContent is being set.
-```javascript
-"http://bing.com"
-```
-**iframeContent**
-* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided. NOTE: This is not supported in IE/Edge.
-```javascript
-"<p>This is inserted into the iframe document.</p>"
-```
-### Example
-The following example displays a fullscreen iframe to bing.
-```javascript
-var options = { id: "bingFrame", fullscreen: true };
-new Alert(options).showIFrame("https://bing.com");
-```
-
-# showPrompt
-Use this method to show a prompt containing fields to capture input from the user, then return the responses using [getPromptResponses](#getpromptresponses), or using the first parameter inside the button callback, and then use those values to continue processing.
-```javascript
-new Alert(options).showPrompt(fields)
-```
-![](https://user-images.githubusercontent.com/14048382/38449564-a47815fe-3a64-11e8-9923-175dd0948ad8.PNG)
-### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **title** (defaults to empty string)
-   * **message** (defaults to empty string)
-   * **buttons** (defaults to a single "OK" button)
-   * **icon** (defaults to null, i.e. no icon)
-   * **width** (defaults to 500)
-   * **height** (defaults to 250)
-   * **preventCancel** (defaults to false)
-   * **allowDismiss** (defaults to false)
-   * **padding** (defaults to 30)
-   * **fullscreen** (defaults to false)
-   * **id** (defaults to empty string)
-### Parameters
-**fields**
-* **Type: Array of Objects.** The fields to display inside the prompt. Each type of field is constructed differently.
-   * **new Alert.Group(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the group.
-         * **fields**: Array of Objects. The fields to display inside the group. These fields are created exactly as above.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
-   * **new Alert.Input(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
-         * **value**: The default value for the input. The type of object depends on the 'type' used for this input. E.g. 'number' takes a Number, 'date' and 'datetime-local' take a Date object, and 'text' takes a String.
-         * **type**: String. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
-            * **text**
-            * **number**. Specify 'min' and 'max' etc using extraAttributes.
-            * **date**. Does not display a date picker in Internet Explorer.
-            * **datetime-local**. Does not display a date picker in Internet Explorer, or Firefox/Safari web.
-            * **radio**. Specify 'name' using extraAttributes.
-            * **checkbox**
-            * **file**. Specify 'multiple' using extraAttributes.
-            * **range**
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
-   * **new Alert.MultiLine(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
-         * **value**: String. The default value for the text area.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the text area. This can include things like: { maxlength: 200 } to set a max length on the text area.
-   * **new Alert.OptionSet(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the option set will be displayed without a label.
-         * **value**: Number, String, or Array of Strings. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
-         * **options**: Array of Objects. The options to display in the option set. This value uses the exact same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
-            * **text**. String. The text to display in the option set for this option.
-            * **value**. Number or String. The value returned if this option is selected. Options with a value of -1 (as a number) or "null" (as a string) will be ignored.
-            * **title**. String. The text to display in the tooltip when hovering over the option. If not specified, this will default to the option 'text'.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
-   * **new Alert.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
-         * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain 'id', 'name', and 'entityType'. Although this is an Array, only one lookup object is supported.
-         * **entityTypes**: Array of Strings. The entity types to look up. E.g. ["contact"] for a contact lookup, or ["account", "contact"] for a customer lookup.
-         * **disableMru**: bool. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
-         * **filters**: Array of Objects. Used to filter the lookup results. Each object in the array contains the following attributes:
-            * **filterXml**: String. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
-            * **entityLogicalName**: String. The entity type to apply this filter to.
-         * **customFilters** _(deprecated, replaced by filters)_: Array of Strings. [Custom filters](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
-```javascript
-[new Alert.Input({ label: "Name" }), new Alert.MultiLine({ label: "Details" })]
-```
-### Example
-The following example displays a prompt with 2 fields, and accesses the values in the button callback.
-```javascript
-var options = {
-    id: "promptExample",
-    buttons: [new Alert.Button("OK", function(results) {
-        var subscribe = results[0].value;
-        var details = results[1].value;
-
-        alert("Subscribe: " + subscribe);
-        alert("Details: " + details);
-    })]
-};
-
-var alertBase = new Alert(options);
-alertBase.showPrompt([
-    new Alert.Input({ label: "Subscribe", type: "checkbox" }),
-    new Alert.MultiLine({ label: "Details" })
-]);
-```
-
-# getIFrameWindow
-Use this method to get the context of an iFrame being displayed in the light-box. For example, if you're capturing input via a web resource, you can use this function to access the inputs on the web resource from inside a custom function. This allows you to use custom buttons to access the iFrame data. This value is also returned as the first parameter of each button callback when using showIFrame or showWebResource.
-```javascript
-new Alert(options).getIFrameWindow()
-```
-### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **id** (defaults to empty string)
-### Return type
-* **Type: window object.** The window representing the current iFrame being displayed in the light-box. If no iFrames are available, this will return null.
-### Example
-The following example displays a web resource, and gets the iframe window in the button callback.
-```javascript
-var options = { id: "webResource" };
-var alertBase = new Alert(options);
-
-var buttonCallback = function (context) {
-    var iframeWindow = alertBase.getIFrameWindow(); // This is the same as the context parameter
-    alert(iframeWindow.document.getElementById("somefield").value);
-};
-
-alertBase.buttons([new Alert.Button("OK", buttonCallback)]);
-alertBase.showWebResource("new_/html/tester.html");
-```
-
-# getCrmWindow
-This method gives you context of the CRM form (or client API wrapper if turbo forms are enabled). This allows you to access CRM functions, and your own custom JavaScript libraries from inside iFrame alerts. From inside a web resource, for example, you can call ```new parent.Alert().getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
-```javascript
-new Alert().getCrmWindow()
-```
-### Return type
-* **Type: window object.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
-### Example
-```javascript
-var crmWindow = new parent.Alert().getCrmWindow();
-
-crmWindow.Xrm.Page.getAttribute("name").setValue("something")
-```
-
-# getPromptResponses
-This method gets the responses from the last displayed prompt. Responses are returned in the same order they are displayed. This value is also returned as the first parameter of each button callback when using [showPrompt](#showprompt).
-```javascript
-new Alert(options).getPromptResponses()
-```
-### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **id** (defaults to empty string)
-### Return type
-* **Type: Array of Objects.** The responses from all fields on a prompt. Each object consists of an 'id' and a 'value'. Each response is returned in the same order as it is added to the prompt, so they can be accessed by their index in the array or by checking their 'id' attribute.
-   * **id (String)**: The 'id' exactly matches the 'id' given to the field when creating the prompt. If no 'id' was specified on the field, this will be an empty string.
-   * **value (Object)**: The 'value' represents the field value. This is different depending on the type of field used. Empty values will become 'null'.
-      * **Alert.Group**: Returns an Array of Objects. This contains all the fields within this group. Each object follows the same structure as above, consisting of an 'id' and 'value'.
-      * **Alert.Input**: The value returned will depend on the HTML input 'type' used. The following values will be returned for different HTML input types.
-         * **text**: Returns a String.
-         * **date**: Returns a Date.
-         * **datetime-local**: Returns a Date.
-         * **radio**: Returns a bool. Returns true if checked, otherwise false.
-         * **checkbox**: Returns a bool. Returns true if checked, otherwise false.
-         * **number**: Returns a Number.
-         * **range**: Returns a Number.
-         * **file**: Returns an Array of File Objects. Returns the data for the uploaded file(s). Each file object has the following attributes:
-            * **lastModifiedDate**: Date. The last modified date of the file.
-            * **name**: String. The file name.
-            * **size**: Number. The file size in bytes.
-            * **type**: String. The file type, e.g. "text/plain".
-            * **value**: String. The file contents in base64.
-      * **Alert.OptionSet**: Returns a Number, String, or Array of Strings. This is the value from the selected option(s). If this is numeric, it will return a Number, otherwise a String. If the 'multiple' attribute is added to the field, this will return an Array of the selected options as Strings.
-      * **Alert.Lookup**: Returns an Array of Lookup Objects. This returns the same structure as a CRM lookup using .getValue(). The lookup object consists of a 'name', 'id', and 'entityType'.
-      * **Alert.MultiLine**: Returns a String.
-### Example
-The following example displays a prompt with 2 fields, and accesses the values in the button callback.
-```javascript
-var alertBase;
-var options = {
-    id: "promptExample",
-    buttons: [new Alert.Button("OK", function(results) {
-        var responses = alertBase.getPromptResponses(); // This is exactly the same as 'results'
-
-        var subscribe = responses[0].value;
-        var details = responses[1].value;
-
-        alert("Subscribe: " + subscribe);
-        alert("Details: " + details);
-    })]
-};
-
-alertBase = new Alert(options);
-alertBase.showPrompt([
-    new Alert.Input({ label: "Subscribe", type: "checkbox" }),
-    new Alert.MultiLine({ label: "Details" })
-]);
-```
-
-# htmlEncode
-Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the alert message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the alert. The returned value should then be passed to the 'message' of the Alert.show method.
-  
-NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
-```javascript
-new Alert().htmlEncode(text)
-```
-![](https://user-images.githubusercontent.com/14048382/38449561-a3cb99f0-3a64-11e8-8ef3-14472b4e6828.PNG)
-### Parameters
-**text**
-* **Type: String.** The text to encode, e.g. a trace log.
-```javascript
-"  <InnerFault>\n" +
-"    <ErrorCode>-2147220969</ErrorCode>\n" +
-"    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
-"    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
-"    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
-"    <InnerFault i:nil=\"true\" />\n" +
-"    <TraceText i:nil=\"true\" />\n" +
-"  </InnerFault>"
-```
-### Return type
-* **Type: String.** The text passed into the method, with all HTML tags encoded, including line breaks and spacing.
-```javascript
-"&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
-```
-### Example
-The following example encodes a plugin trace log containing XML markup, line breaks, and spacing, and then displays it in the message of an alert.
-```javascript
-var errorTrace = 
-    "  <InnerFault>\n" +
-    "    <ErrorCode>-2147220969</ErrorCode>\n" +
-    "    <ErrorDetails xmlns:d3p1=\"http://schemas.datacontract.org/2004/07/System.Collections.Generic\" />\n" +
-    "    <Message>account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist</Message>\n" +
-    "    <Timestamp>2016-06-22T04:13:14.4579317Z</Timestamp>\n" +
-    "    <InnerFault i:nil=\"true\" />\n" +
-    "    <TraceText i:nil=\"true\" />\n" +
-    "  </InnerFault>";
-
-var options = {
-    id: "pluginError",
-    title: "Error occurred during plugin execution",
-    message: "Plugin stack trace:",
-    content: new Alert().htmlEncode(errorTrace),
-    icon:"ERROR",
-    width: 620,
-    height: 310
-};
-
-new Alert(options).show();
-```
-
-# Alert.$
-This method acts as a wrapper for CRM's jQuery function, which can be used to access elements from an Alert. The context can be set to a particular alert using the [.get()](#get) function. If the context is not provided, this will default to the top Alert context, which will apply to all alerts being displayed at the time.
-```javascript
-Alert.$(selector, context)
-```
-### Parameters
-**selector**
-* **Type: String.** The jQuery selector expression to use. This works exactly the same as the selectors for jQuery normally.
-```javascript
-"#someInput"
-```
-**context**
-* **Type: Element or jQuery object.** An optional parameter to filter the selector to within a certain context, i.e. a particular alert. This works exactly the same as the second context parameter for jQuery normally.
-```javascript
-new Alert({ id: "someAlert" }).get()
-```
-### Return type
-* **Type: jQuery object.** The jQuery object containing the results of the selector query. This is exactly the same as what jQuery normally returns.
-### Example
-The following example gets the jQuery object for an alert, and uses it to access the content of the alert to add an onchange event to one of the inputs.
-```javascript
-var options = { id: "promptExample" };
-var alertBase = new Alert(options);
-alertBase.showPrompt([new Alert.Input({ id: "inputExample" })]);
-
-var $alert = alertBase.get();
-var $inputExample = Alert.$("#inputExample input", $alert);
-$inputExample.on("change", function() { alert(this.value); });
-```
-
-# get
-This method gets the jquery object for this alert - used for accessing specific inner elements when multiple alerts are displayed. This must be called after showing the alert.
-```javascript
-new Alert(options).get()
-```
-### Options
-See how to create the [Base Alert object](#base-alert-object) above for more info on setting these options.
-   * **id** (defaults to empty string)
-### Return type
-* **Type: jQuery object.** The jQuery object wrapper for a particular alert being displayed.
-### Example
-The following example gets the jQuery object for an alert, and uses it to access the content of the alert to add an onchange event to one of the inputs.
-```javascript
-var options = { id: "promptExample" };
-var alertBase = new Alert(options);
-alertBase.showPrompt([new Alert.Input({ id: "inputExample" })]);
-
-var $alert = alertBase.get();
-var $inputExample = Alert.$("#inputExample input", $alert);
-$inputExample.on("change", function() { alert(this.value); });
-```
-
-# Deprecated functions
-Version 3.0 has deprecated the old way of creating alerts, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward.
