@@ -1,5 +1,7 @@
 ### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
 
+### [View a live demo of some use cases](https://paulnieuwelaar.github.io/alertjs/AlertJS/Sample/html/demo.html)
+
 # Contents
 * [Installation & Usage](#installation--usage)
 * [Base Dialog object](#base-dialog-object)
