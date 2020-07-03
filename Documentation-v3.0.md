@@ -206,7 +206,7 @@ new Dialog(options).remove()
 See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
    * **id** (defaults to ```""```, i.e. empty string)
 ### Example
-The following code sample removes an dialog with the id "newSale".
+The following code sample removes a dialog with the id "newSale".
 ```javascript
 var options = { id: "newSale" };
 new Dialog(options).remove();
@@ -618,7 +618,7 @@ new Dialog().htmlEncode(text)
 "&nbsp;&nbsp;&lt;InnerFault&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorCode&gt;-2147220969&lt;/ErrorCode&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;ErrorDetails xmlns:d3p1=&quot;http://schemas.datacontract.org/2004/07/System.Collections.Generic&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Message&gt;account With Id = b966e678-1d9d-e011-9293-000c2981699a Does Not Exist&lt;/Message&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;Timestamp&gt;2016-06-22T04:13:14.4579317Z&lt;/Timestamp&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;InnerFault i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&nbsp;&nbsp;&lt;TraceText i:nil=&quot;true&quot; /&gt;<br />&nbsp;&nbsp;&lt;/InnerFault&gt;"
 ```
 ### Example
-The following example encodes a plugin trace log containing XML markup, line breaks, and spacing, and then displays it in the message of an dialog.
+The following example encodes a plugin trace log containing XML markup, line breaks, and spacing, and then displays it in the message of a dialog.
 ```javascript
 var errorTrace = 
     "  <InnerFault>\n" +
