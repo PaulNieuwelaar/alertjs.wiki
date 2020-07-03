@@ -21,7 +21,7 @@
        * [getSelected](#getselected)
        * [getData](#getdata)
    * [htmlEncode](#htmlencode)
-   * [$ (jQuery)](#jquery)
+   * [$ (jQuery)](#-jquery)
    * [get](#get)
 * [Microsoft AppSource version](#microsoft-appsource-version)
 * [TypeScript Definition](#typescript-definition)
