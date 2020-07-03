@@ -1,6 +1,6 @@
 ### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
 
-### [View a live demo of some use cases](https://paulnieuwelaar.github.io/alertjs/AlertJS/Sample/html/demo.html)
+[Check out some working examples of common use cases.](https://paulnieuwelaar.github.io/alertjs/AlertJS/Sample/html/demo.html)
 
 # Contents
 * [Installation & Usage](#installation--usage)
@@ -24,6 +24,7 @@
    * [$ (jQuery)](#jquery)
    * [get](#get)
 * [Microsoft AppSource version](#microsoft-appsource-version)
+* [TypeScript Definition](#typescript-definition)
 * [Deprecated functions](#deprecated-functions)
 
 # Installation & Usage
@@ -699,6 +700,17 @@ As of v3.1 the solution has been updated to be compliant with Microsoft's strict
 With the AppSource solution, dialogs can only be created from the context of a form, i.e. not from a view command bar button. You also must add the Dialog Builder custom control (PCF) to the form to initialise the PCF framework popup service used by the solution. This custom control is bound to a Two Options field, and is required for any custom code using the mag_/js/alert.js library. Note: the JS library still needs to be referenced from the form. This custom control can be used to create "no code" dialogs directly from the control parameters, or it can simply be left blank and hidden on the form.
 
 More documentation on the custom control usage will be added in the near future.
+
+# TypeScript Definition
+The full TypeScript definition file for v3.1+ can be found here: [https://github.com/PaulNieuwelaar/alertjs/blob/master/alert.d.ts](https://github.com/PaulNieuwelaar/alertjs/blob/master/alert.d.ts). This should also support earlier versions in theory since the code is backwards compatible.
+
+You can reference this from your PCF controls for example along with the js, css, and img files found in the solution. If using a PCF control, you can make use of the PCF ComponentFramework PopupService, WebApi, and Utility by setting these when initializing your control. The JQuery module should also be added to your control and passed through to the ```Dialog.jQuery``` variable.
+```javascript
+Dialog.popupService = context.factory.getPopupService();
+Dialog.utility = context.utils;
+Dialog.webAPI = context.webAPI;
+Dialog.jQuery = $;
+```
 
 # Deprecated functions
 ## Alert.show(), Alert.hide(), etc
