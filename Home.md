@@ -19,4 +19,5 @@
    * [$ (jQuery)](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#jquery)
    * [get](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#get)
 * [Microsoft AppSource version](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#microsoft-appsource-version)
+* [TypeScript Definition](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#typescript-definition)
 * [Deprecated functions](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#deprecated-functions)
