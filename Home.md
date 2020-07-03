@@ -16,7 +16,7 @@
        * [getSelected](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#getselected)
        * [getData](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#getdata)
    * [htmlEncode](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#htmlencode)
-   * [$ (jQuery)](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#jquery)
+   * [$ (jQuery)](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#-jquery)
    * [get](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#get)
 * [Microsoft AppSource version](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#microsoft-appsource-version)
 * [TypeScript Definition](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0/#typescript-definition)
