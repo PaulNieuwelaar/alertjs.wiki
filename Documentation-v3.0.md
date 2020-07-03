@@ -530,6 +530,7 @@ responses.getValue(id)
 "Value from a text Input or MultiLine"
 ```
 ### Example
+The following example gets the values of the 2 fields displayed from the [previous example](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0#example-9) using the field ```id``` and using the array index.
 ```javascript
 var responses = dialogBase.getPromptResponses();
 
@@ -547,6 +548,7 @@ responses.getSelected();
 ["news","email","tips"]
 ```
 ### Example
+The following example displays a group of checkboxes, and alerts the selected ```id```'s in the callback.
 ```javascript
 var options = {
     id: "promptExample",
@@ -578,6 +580,7 @@ responses.getData()
 { subscribe: true, details: "Details about the record" }
 ```
 ### Example
+The following example gets the prompt responses array from the callback and converts it into an object structure used to easily access each value.
 ```javascript
 var dialogBase = new Dialog().showPrompt([
     new Dialog.Input({ id: "subscribe", label: "Subscribe", type: "checkbox" }),
