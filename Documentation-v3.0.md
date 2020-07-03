@@ -717,17 +717,17 @@ Dialog.jQuery = $;
 Version 3.0 has deprecated the old functions for creating dialogs, e.g. using ```Alert.show("Create sale", "This will create a sale");```. These functions are still included in the solution, and will continue to work as they did in v2.1. Old code should be updated to follow the new structure going forward, e.g. using ```new Alert({ title: "Create sale", message: "This will create a sale" }).show();```.
 
 ## Alert namespace (renamed to Dialog)
-Version 3.1 has replaced the Alert namespace with Dialog. The Alert namespace will continue to be supported for backwards compatability, but will simply reference the Dialog namespace. Existing code does not need to be updated, but going forward Dialog should be used instead of Alert, e.g. ```new Dialog({ title: "Create sale", message: "This will create a sale" }).show();```.
+Version 3.1 has replaced the Alert namespace with Dialog. The Alert namespace will continue to be supported for backwards compatibility, but will simply reference the Dialog namespace. Existing code does not need to be updated, but going forward Dialog should be used instead of Alert, e.g. ```new Dialog({ title: "Create sale", message: "This will create a sale" }).show();```.
 
 ## baseUrl Dialog option
-baseUrl is no longer required as this should always be automatically obtained from the form context. This option will still exist for backwards compatability, or in the rare scenarios where it is not obtainable from the form context.
+baseUrl is no longer required as this should always be automatically obtained from the form context. This option will still exist for backwards compatibility, or in the rare scenarios where it is not obtainable from the form context.
    * **baseUrl**: String. The CRM server base URL. Not required on forms or views. If not specified, it will default to ```Xrm.Page.context.getClientUrl()```. Must be specified where Xrm.Page is not available, e.g. from web resources.
       ```javascript
       "http://server/org"
       ```
 
 ## customFilters Lookup option
-customFilters has been deprecated by Microsoft in Dynamics 365 online v9.1+. This will still be supported for backawards compatability (however doesn't work in the Unified Interface anyway). The new ```filters``` Lookup option should be used instead.
+customFilters has been deprecated by Microsoft in Dynamics 365 online v9.1+. This will still be supported for backawards compatibility (however doesn't work in the Unified Interface anyway). The new ```filters``` Lookup option should be used instead.
 * **customFilters**: Array of Strings. [Custom filters](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply to the lookup results. Each custom filter will be applied to each of the specified entityTypes. These should **not** be URL encoded.
 
 ## showDialogProcess
