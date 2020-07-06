@@ -698,6 +698,8 @@ $inputExample.on("change", function() { alert(this.value); });
 ```
 
 # Microsoft AppSource version
+[Download the AppSource version](https://appsource.microsoft.com/en-us/product/dynamics-365/magnetism.alertjs)
+
 As of v3.1 the solution has been updated to be compliant with Microsoft's strict requirements for code to be supported on AppSource. This means the old unsupported method of appending a div wrapper to the Dynamics 365 DOM is no longer possible from the AppSource solution. The full (unsupported) version is still going to be maintained in parallel here on GitHub, and can be installed over the AppSource solution to restore the full functionality.
 
 With the AppSource solution, dialogs can only be created from the context of a form, i.e. not from a view command bar button. You also must add the Dialog Builder custom control (PCF) to the form to initialise the PCF framework popup service used by the solution. This custom control is bound to a Two Options field, and is required for any custom code using the mag_/js/alert.js library. Note: the JS library still needs to be referenced from the form. This custom control can be used to create "no code" dialogs directly from the control parameters, or it can simply be left blank and hidden on the form.
