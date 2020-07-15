@@ -1,4 +1,4 @@
-### For version 3.0 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0).
+### For version 3.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0).
 
 ## Installation & Usage
 1. Download and install the unmanaged solution (recommended), or download the source files from other downloads, and create the required web resources manually using your own publisher prefix and naming style (not recommended as there are hardcoded references in the files).
