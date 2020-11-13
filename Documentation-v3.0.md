@@ -64,6 +64,11 @@ new Dialog(options)
       "This will create and open the new sale record."
       ```
 
+   * **fields**: Array of Objects. The fields to display inside the dialog. Each type of field is constructed differently. See [showPrompt fields](#fields) for structure. Overwrites the content option.
+      ```javascript
+      [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
+      ```
+
    * **buttons**: Array of Dialog.Button objects. The buttons to display inside the dialog. If this is set to null, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the dialog can only be dismissed using the 'X' or the [hide](#hide) function. Note: the default OK button is not displayed when using [showIFrame](#showiframe) or [showWebResource](#showwebresource).
       ```javascript
       [
@@ -165,6 +170,7 @@ See how to create the [Base Dialog object](#base-dialog-object) above for more i
    * **title** (defaults to ```""```, i.e. empty string)
    * **message** (defaults to ```""```, i.e. empty string)
    * **content** (defaults to ```""```, i.e. empty string)
+   * **fields** (defaults to ```null```, i.e. no fields - overwrites the content)
    * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
    * **icon** (defaults to ```null```, i.e. no icon)
    * **width** (defaults to ```500```)
@@ -329,6 +335,7 @@ new Dialog(options).showPrompt(fields)
 See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
    * **title** (defaults to ```""```, i.e. empty string)
    * **message** (defaults to ```""```, i.e. empty string)
+   * **fields** (defaults to ```[new Dialog.Input()]```, i.e. a single text input)
    * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
    * **icon** (defaults to ```null```, i.e. no icon)
    * **width** (defaults to ```500```)
@@ -340,7 +347,8 @@ See how to create the [Base Dialog object](#base-dialog-object) above for more i
    * **color** (defaults to the CRM theme main color)
    * **id** (defaults to ```""```, i.e. empty string)
 ### Parameters
-**fields** (defaults to ```[new Dialog.Input()]```, i.e. a single text input)
+#### fields
+NOTE: fields can be set in the [base dialog options](#base-dialog-object) as of v3.1.2.
 * **Type: Array of Objects.** The fields to display inside the prompt. Each type of field is constructed differently.
    * **new Dialog.Group(options, extraAttributes)**
       * **options**: Object. The options for the field. The following properties can be set.
@@ -391,6 +399,7 @@ See how to create the [Base Dialog object](#base-dialog-object) above for more i
          * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain '```id```', '```name```', and '```entityType'```. Although this is an Array, only one lookup object is supported.
          * **entityTypes**: Array of Strings. The entity types to look up. E.g. ```["contact"]``` for a contact lookup, or ```["account", "contact"]``` for a customer lookup.
          * **disableMru**: bool. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
+         * **allowMultiSelect**: bool. Allows for selecting and returning multiple values from the lookup window.
          * **filters**: Array of Objects. Used to filter the lookup results. Each object in the array contains the following attributes:
             * **filterXml**: String. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
             * **entityLogicalName**: String. The entity type to apply this filter to.
