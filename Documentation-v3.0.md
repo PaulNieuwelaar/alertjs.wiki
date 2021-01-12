@@ -1,3 +1,4 @@
+
 ### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
 
 [Check out some working examples of common use cases.](https://paulnieuwelaar.github.io/alertjs/AlertJS/Sample/html/demo.html)
@@ -64,7 +65,7 @@ new Dialog(options)
       "This will create and open the new sale record."
       ```
 
-   * **fields**: Array of Objects. The fields to display inside the dialog. Each type of field is constructed differently. See [showPrompt fields](#fields) for structure. Overwrites the content option.
+   * **fields**: Array of Objects. The fields to display inside the dialog. Each type of field is constructed differently. See [showPrompt fields](#fields) for structure. Displays directly below the 'content'.
       ```javascript
       [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
       ```
@@ -170,7 +171,7 @@ See how to create the [Base Dialog object](#base-dialog-object) above for more i
    * **title** (defaults to ```""```, i.e. empty string)
    * **message** (defaults to ```""```, i.e. empty string)
    * **content** (defaults to ```""```, i.e. empty string)
-   * **fields** (defaults to ```null```, i.e. no fields - overwrites the content)
+   * **fields** (defaults to ```null```, i.e. no fields)
    * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
    * **icon** (defaults to ```null```, i.e. no icon)
    * **width** (defaults to ```500```)
@@ -335,6 +336,7 @@ new Dialog(options).showPrompt(fields)
 See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
    * **title** (defaults to ```""```, i.e. empty string)
    * **message** (defaults to ```""```, i.e. empty string)
+   * **content** (defaults to ```""```, i.e. empty string)
    * **fields** (defaults to ```[new Dialog.Input()]```, i.e. a single text input)
    * **buttons** (defaults to ```[new Dialog.Button("OK")]```, i.e. a single "OK" button)
    * **icon** (defaults to ```null```, i.e. no icon)
@@ -400,10 +402,17 @@ NOTE: fields can be set in the [base dialog options](#base-dialog-object) as of 
          * **entityTypes**: Array of Strings. The entity types to look up. E.g. ```["contact"]``` for a contact lookup, or ```["account", "contact"]``` for a customer lookup.
          * **disableMru**: bool. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
          * **allowMultiSelect**: bool. Allows for selecting and returning multiple values from the lookup window.
+         * **callback**: Function. Allows for executing a callback function immediately after a lookup value is selected, i.e. to automatically trigger the next step in a process. The first parameter of this function is the Array of selected Lookup Objects, with the same structure as a CRM lookup using .getValue(). The lookup object consists of a ‘`name`’, ‘`id`’, and `'entityType`'.
          * **filters**: Array of Objects. Used to filter the lookup results. Each object in the array contains the following attributes:
             * **filterXml**: String. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
             * **entityLogicalName**: String. The entity type to apply this filter to.
       * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
+   * **new Dialog.Custom(options)**
+      * **options**: Object. The options for the field. The following properties can be set.
+         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
+         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: String or HTML/JQuery Element. The custom HTML or element to display in place of the field. This can be static text, HTML, or a combination.
 ```javascript
 [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
 ```
@@ -494,9 +503,10 @@ See how to create the [Base Dialog object](#base-dialog-object) above for more i
             * **size**: Number. The file size in bytes.
             * **type**: String. The file type, e.g. "text/plain".
             * **value**: String. The file contents in base64.
+      * **Dialog.MultiLine**: Returns a String.
       * **Dialog.OptionSet**: Returns a Number, String, or Array of Strings. This is the value from the selected option(s). If this is numeric, it will return a Number, otherwise a String. If the 'multiple' attribute is added to the field, this will return an Array of the selected options as Strings.
       * **Dialog.Lookup**: Returns an Array of Lookup Objects. This returns the same structure as a CRM lookup using .getValue(). The lookup object consists of a '```name```', '```id```', and ```'entityType```'.
-      * **Dialog.MultiLine**: Returns a String.
+      * **Dialog.Custom**: Returns a JQuery element for the parent span of the custom HTML/elements. This can be further filtered using .find() to access specific elements or .html() to simply access the inner HTML string.
 
 ### Example
 The following example displays a prompt with 2 fields, and accesses the values in the button callback.
