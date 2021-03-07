@@ -36,7 +36,6 @@
    * For forms, this is simply added through the form properties.
    * For views, add a "JavaScript Function Action" to the "Command Actions" for your button command, calling the alert.js web resource, where the function is "isNaN" (without quotes). Using the Ribbon Workbench to edit the command is recommended.
 ![](https://user-images.githubusercontent.com/14048382/29434700-3c95a122-83f8-11e7-8f3b-ef00fcd1f19d.PNG)
-   * For Dynamics 365 v9, you can add this reference directly to your Web Resource as a dependency, which will automatically load the Dialog.js file from wherever your web resource is used.
 1. Add a reference to your custom JavaScript web resource where you're making the calls to alert.js. This should be added after the reference to alert.js.
 1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
 
