@@ -30,7 +30,7 @@ Action Buttons can be run by users from the 'Actions' flyout menu added to any e
 
 Inspired by the old (now deprecated) 'Dialog' processes which gave users the ability to create simple or complex wizards using a 'workflow-like' editor.
 
-![](https://user-images.githubusercontent.com/14048382/110228488-774f2780-7f66-11eb-99ce-a59ffbebcb19.png)
+![](https://user-images.githubusercontent.com/14048382/110230421-b042c880-7f75-11eb-86ff-b153c4ddf536.png)
 
 Each Action Button has a set of actions that will be executed when a user clicks the button. Each action can specify conditions, allowing you to create custom validation and branching within your process. 
 
