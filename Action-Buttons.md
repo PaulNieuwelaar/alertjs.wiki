@@ -18,6 +18,7 @@
 * [Advanced Functions](#advanced-functions)
 	* [triggerActionButton](#triggeractionbutton)
 	* [triggerDialog](#triggeractionbutton)
+	* [triggerHttpFlow](#triggerhttpflow)
 
 # Overview
 Action Buttons give super users and non-developers (and also developers) an easy way to build custom buttons and logic in Dynamics 365 without having to add and configure command bar buttons manually, and without having to write any code.
@@ -174,4 +175,11 @@ var entityObj = await Xrm.WebApi.retrieveRecord(entityName, entityId);
 var responseObj = { firstname: "Paul" };
 
 DialogBuilder.triggerDialog(dialogId, entityName, [entityIds], entityObj, responseObj, formContext);
+```
+
+## triggerHttpFlow
+Use this function to manually trigger a Power Automate HTTP Flow from custom code. This can be used independenly from an action button, allowing you to call directly into a flow from anywhere, and get the response.
+
+```javascript
+DialogBuilder.triggerHttpFlow(flowUrl, responseObj, formContext, successCallback, errorCallback)
 ```
