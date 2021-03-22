@@ -1,3 +1,4 @@
+
 ***
 ### <u>/!\\</u> Action Buttons are still is the early stages of development and testing. A public preview is not currently available. [Contact us](https://www.magnetismsolutions.com/contact-us) for more information.
 ***
@@ -80,28 +81,29 @@ Developers can also make use of the JavaScript Function actions to do more advan
 [Placeholder]
 
 # Advanced Functions
-These functions are used internally when an action button or dialog button is clicked, and are made available externally as well for developers to call these steps manually. These can be used in the 'JavaScript Function' callback from an action button or dialog. These can also be used anywhere else in your solution by adding a reference to ```mag_/js/dialog.js```. A reference will also need to be added for ```mag_/js/alert.js``` if an action button wasn't clicked prior, and your action button has a child dialog action. Both of these libraries are automatically loaded when an action button is clicked from the Actions flyout menu.
+These functions are used internally when an action button or dialog button is clicked, and are made available externally as well for developers to call these steps manually. These can be used in the 'JavaScript Function' callback from an action button or dialog. These can also be used anywhere else in your solution by adding a reference to ```mag_/js/actions.ribbon.js```. A reference will also need to be added for ```mag_/js/alert.js``` if an action button wasn't clicked prior, and your action button has a child dialog action. Both of these libraries are automatically loaded when an action button is clicked from the Actions flyout menu.
 
 ## triggerActionButton
 Use this function to manually trigger an action button from custom code. The action button triggered does not have to be activated, allowing you to hide the action button from the default 'Actions' flyout menu.
 ```javascript
-DialogBuilder.triggerActionButton(actionButtonId, entityName, entityIds, formContext)
+Actions.triggerActionButton(actionButtonId, responseObj, formContext)
 ```
 ### Parameters
 **actionButtonId**
-* **Type: String.** The GUID of the Action Button record to trigger. This should be abtained dynamically unless the Action Button GUID's are maintained between environments (recommended).
+* **Type: String.** The GUID of the Action Button record to trigger. This should be obtained dynamically unless the Action Button GUID's are maintained between environments (recommended).
 ```javascript
 "15b1c1b4-767a-eb11-a812-000d3ac89545"
 ```
-**entityName**
-* **Type: String.** (Optional) The entity schema name of the selected record(s) the action button is being triggered for. If not specified, the action button will be triggered as if it has no selected records.
+**responseObj**
+* **Type: Object.** (Optional) The object passed between dialogs, and sent to the Cloud Flow at the end of the process. Contains all the inputs from the process, including the ```_userId```, ```_entityType``` and ```_entityIds``` (if provided). Can also be used to pass through default values for dialog fields, or to pass through additional values to the flow at the end of the process. If ```_entityType``` is set, and ```_entityIds``` contains exactly one ID, the record will be retrieved to be used with dialog dynamic values.
 ```javascript
-"account"
-```
-**entityIds**
-* **Type: Array of Strings.** (Optional) The GUID's of the selected record(s) the action button is being triggered for. If not specified, the action button will be triggered as if it has no selected records.
-```javascript
-["05bb87a6-e2fe-462c-aa8b-0a11757e9eec", "386a35d4-e11d-4ad9-889c-ac3794634602"]
+{
+    _entityType: "account", // Selected entity
+    _entityIds: ["05bb87a6-e2fe-462c-aa8b-0a11757e9eec"], // Selected record(s)
+    _userId: Xrm.Utility.getGlobalContext().userSettings.userId, // Current user
+    firstName: "Paul", // Default value on dialog
+    extraMetadata: 123456 // Extra value to send to flow
+}
 ```
 **formContext**
 * **Type: Object.** (Optional) The formContext obtained from the form or view. Used to automatically refresh the form/view after a cloud flow has been triggered.
@@ -116,30 +118,26 @@ var formContext = executionContext.getFormContext();
 var actionButtonId = "15b1c1b4-767a-eb11-a812-000d3ac89545"; // Update Account Details
 var entityName = "account";
 var entityId = formContext.data.entity.getId(); // Current record
+var userId = Xrm.Utility.getGlobalContext().userSettings.userId; // Current user
+var responseObj = { 
+    _entityType: entityName,
+    _entityIds: [entityId],
+    _userId: userId
+};
 
-DialogBuilder.triggerActionButton(actionButtonId, entityName, [entityIds], formContext);
+Actions.triggerActionButton(actionButtonId, responseObj, formContext);
 ```
 ## triggerDialog
 Use this function to manually trigger a dialog from custom code. This can be used independenly from an action button, allowing you to call directly into a dialog from anywhere.
 
 ```javascript
-DialogBuilder.triggerDialog(dialogId, entityName, entityIds, entityObj, responseObj, formContext)
+Actions.triggerDialog(dialogId, entityObj, responseObj, formContext)
 ```
 ### Parameters
 **dialogId**
-* **Type: String.** The GUID of the Dialog record to trigger. This should be abtained dynamically unless the Dialog GUID's are maintained between environments (recommended).
+* **Type: String.** The GUID of the Dialog record to trigger. This should be obtained dynamically unless the Dialog GUID's are maintained between environments (recommended).
 ```javascript
 "3bc21c4b-5c76-eb11-a812-000d3ac8b885"
-```
-**entityName**
-* **Type: String.** (Optional) The entity schema name of the selected record(s) the dialog is being triggered for. If not specified, the dialog will be triggered as if it has no selected records.
-```javascript
-"account"
-```
-**entityIds**
-* **Type: Array of Strings.** (Optional) The GUID's of the selected record(s) the dialog is being triggered for. If not specified, the dialog will be triggered as if it has no selected records.
-```javascript
-["05bb87a6-e2fe-462c-aa8b-0a11757e9eec", "386a35d4-e11d-4ad9-889c-ac3794634602"]
 ```
 **entityObj**
 * **Type: Object.** (Optional) The WebApi result for the selected record. This is used when dialog fields have default values from the record using ```{{fieldname}}```. The object structure typically has the field schema name as the key, and the field value as the value. Lookups use ```_fieldname_value``` etc.
@@ -151,11 +149,14 @@ DialogBuilder.triggerDialog(dialogId, entityName, entityIds, entityObj, response
 }
 ```
 **responseObj**
-* **Type: Object.** (Optional) The object passed between dialogs, and sent to the Cloud Flow at the end of the process. Contains all the inputs from the process, including the ```_entitytype``` and ```_entityids```. Can also be used to pass through default values for dialog fields, or to pass through additional values to the flow at the end of the process.
+* **Type: Object.** (Optional) The object passed between dialogs, and sent to the Cloud Flow at the end of the process. Contains all the inputs from the process, including the ```_userId```, ```_entityType``` and ```_entityIds``` (if provided). Can also be used to pass through default values for dialog fields, or to pass through additional values to the flow at the end of the process.
 ```javascript
 {
-    firstname: "Paul", // Default value on dialog
-    extrametadata: 123456 // Extra value to send to flow
+    _entityType: "account", // Selected entity
+    _entityIds: ["05bb87a6-e2fe-462c-aa8b-0a11757e9eec"], // Selected record(s)
+    _userId: Xrm.Utility.getGlobalContext().userSettings.userId, // Current user
+    firstName: "Paul", // Default value on dialog
+    extraMetadata: 123456 // Extra value to send to flow
 }
 ```
 **formContext**
@@ -165,21 +166,96 @@ executionContext.getFormContext()
 ```
 
 ### Example
-The following code sample triggers the 'Quick Add Contact' dialog for the opened account record (i.e. from the form), and sets the default value of the firstname dialog field to 'Paul'.
+The following code sample triggers the 'Quick Add Contact' dialog for the opened account record (i.e. from the form), and sets the default value of the ```firstName``` dialog field to 'Paul'.
 ```javascript
 var formContext = executionContext.getFormContext();
 var dialogId= "3bc21c4b-5c76-eb11-a812-000d3ac8b885"; // Quick Add Contact
 var entityName = "account";
 var entityId = formContext.data.entity.getId(); // Current record
+var userId = Xrm.Utility.getGlobalContext().userSettings.userId; // Current user
 var entityObj = await Xrm.WebApi.retrieveRecord(entityName, entityId);
-var responseObj = { firstname: "Paul" };
+var responseObj = { 
+    _entityType: entityName,
+    _entityIds: [entityId],
+    _userId: userId,
+    firstName: "Paul"    
+};
 
-DialogBuilder.triggerDialog(dialogId, entityName, [entityIds], entityObj, responseObj, formContext);
+Actions.triggerDialog(dialogId, entityObj, responseObj, formContext);
 ```
 
 ## triggerHttpFlow
 Use this function to manually trigger a Power Automate HTTP Flow from custom code. This can be used independenly from an action button, allowing you to call directly into a flow from anywhere, and get the response.
 
 ```javascript
-DialogBuilder.triggerHttpFlow(flowUrl, responseObj, formContext, successCallback, errorCallback)
+Actions.triggerHttpFlow(flowUrl, responseObj, formContext, successCallback, errorCallback)
+```
+
+### Parameters
+**flowUrl**
+* **Type: String.** The HTTP POST URL obtained from a Power Automate Flow trigger step 'When a HTTP request is received'.
+![](https://user-images.githubusercontent.com/14048382/111963087-0019b600-8b58-11eb-8394-3f482887cc14.png)
+```javascript
+"https://prod-13.australiasoutheast.logic.azure.com:443/workflows/xxxx/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xxxx"
+```
+
+**responseObj**
+* **Type: Object.** (Optional) The object sent to the Cloud Flow. This object is posted to the flowUrl as JSON. Typically contains the values from the action button/dialog, but can be used to send any values to the flow.
+```javascript
+{
+    _entityType: "account", // Selected entity
+    _entityIds: ["05bb87a6-e2fe-462c-aa8b-0a11757e9eec"], // Selected record(s)
+    _userId: Xrm.Utility.getGlobalContext().userSettings.userId, // Current user
+    firstName: "Paul", // Default value on dialog
+    extraMetadata: 123456 // Extra value to send to flow
+}
+```
+**formContext**
+* **Type: Object.** (Optional) The formContext obtained from the form or view. Used to automatically refresh the form/view after the cloud flow has been triggered.
+```javascript
+executionContext.getFormContext()
+```
+**successCallback**
+* **Type: Function.** (Optional) The function to call after the flow has been triggered. If the flow has an HTTP Reponse step, this will be once the flow has completed successfully, and will contain the ```response``` from the flow. If there is no HTTP Response step, the success callback will run immediately after the flow is triggered, regardless of whether it completes successfully.
+```javascript
+function (response) {
+    // Do something with the flow response
+    console.log(response);
+}
+```
+**errorCallback**
+* **Type: Function.** (Optional) The function to call if the flow encounters an error. Contains the ```error``` message returned from flow, as well as the full ```response```. If there is no HTTP Response step in the flow, the error callback will not run, as the success callback will fire before the flow finishes running.
+```javascript
+function (error, response) {
+    // Do something with the error
+    console.error(response);
+    alert(error);
+}
+```
+
+### Example
+The following code sample triggers the 'Quick Add Contact' flow for the opened account record (i.e. from the form), and passes through values for ```firstName```, ```lastName```, and ```email```.
+```javascript
+var formContext = executionContext.getFormContext();
+var flowUrl = "https://prod-13.australiasoutheast.logic.azure.com:443/workflows/xxxx/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xxxx"; // Quick Add Contact
+var entityName = "account";
+var entityId = formContext.data.entity.getId(); // Current record
+var userId = Xrm.Utility.getGlobalContext().userSettings.userId; // Current user
+var responseObj = { 
+    _entityType: entityName,
+    _entityIds: [entityId],
+    _userId: userId,
+    firstName: "Frosty",
+    lastName: "Stevens",
+    email: "frosty.stevens@frostys.co.nz"
+};
+
+Actions.triggerHttpFlow(flowUrl, responseObj, formContext, function (response) {
+    // Success
+    console.log(response);
+}, function (error, response) {
+    // Error
+    console.error(response);
+    alert(error);
+});
 ```
