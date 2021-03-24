@@ -1,6 +1,6 @@
 
 ***
-### <u>/!\\</u> Action Buttons is still in beta. [Download](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) the solution and sample data to try it out, or [Contact us](https://www.magnetismsolutions.com/contact-us) for more information and feedback.
+### <u>/!\\</u> Action Buttons is in beta. [Download](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) the solution and sample data to try it out, or [Contact us](https://www.magnetismsolutions.com/contact-us) for more information and feedback.
 ***
 # Contents
 * [Overview](#overview)
