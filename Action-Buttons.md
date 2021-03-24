@@ -1,6 +1,6 @@
 
 ***
-### <u>/!\\</u> Action Buttons are still is the early stages of development and testing. A public preview is not currently available. [Contact us](https://www.magnetismsolutions.com/contact-us) for more information.
+### <u>/!\\</u> Action Buttons are still is the early stages of development and testing. [Contact us](https://www.magnetismsolutions.com/contact-us) for more information.
 ***
 # Contents
 * [Overview](#overview)
