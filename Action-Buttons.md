@@ -1,4 +1,5 @@
 
+
 ***
 ### <u>/!\\</u> Action Buttons is in beta. [Download](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) the solution and sample data to try it out, or [Contact us](https://www.magnetismsolutions.com/contact-us) for more information and feedback.
 ***
@@ -47,7 +48,11 @@ Or you can trigger a Power Automate Cloud Flow to perform custom logic at the en
 Developers can also make use of the JavaScript Function actions to do more advanced logic, while still benefiting from the Action Buttons and Dialogs to create the user interface.
 
 # Installation
-[Placeholder]
+1. Ensure you have the latest version of [Dialog Builder](https://github.com/PaulNieuwelaar/alertjs/releases) installed (at least v3.1.5). For production environments, you must also [purchase a license](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365).
+2. Download and import the [Actions Buttons - beta](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) solution through [make.powerapps.com](https://make.powerapps.com/) -> Solutions. During the import you'll need to create or map connections for _Common Data Service (current environment)_ and _Power Platform for Admins_.
+![import1](https://user-images.githubusercontent.com/14048382/112363266-2dbe5500-8d3a-11eb-9a15-32812f76aab0.png)
+   * _If you import using the classic import process, the flows will be off by default, and will need to be manually updated and turned on._
+3. Once installed, you'll be able to access the Action Buttons and other related entities within the Action Buttons app. It is also recommended to install the [Sample Data](#sample-data) (next section) as this includes some useful buttons and dialogs to help you build action buttons.
 
 # Sample Data
 [Placeholder]
