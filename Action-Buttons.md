@@ -1,5 +1,4 @@
 
-
 ***
 ### <u>/!\\</u> Action Buttons is in beta. [Download](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) the solution and sample data to try it out, or [Contact us](https://www.magnetismsolutions.com/contact-us) for more information and feedback.
 ***
@@ -49,13 +48,28 @@ Developers can also make use of the JavaScript Function actions to do more advan
 
 # Installation
 1. Ensure you have the latest version of [Dialog Builder](https://github.com/PaulNieuwelaar/alertjs/releases) installed (at least v3.1.5). For production environments, you must also [purchase a license](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365).
-2. Download and import the [Actions Buttons - beta](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) solution through [make.powerapps.com](https://make.powerapps.com/) -> Solutions. During the import you'll need to create or map connections for _Common Data Service (current environment)_ and _Power Platform for Admins_.
+2. Download and import the [Actions Buttons - beta](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) solution through [make.powerapps.com](https://make.powerapps.com/) -> Solutions. During the import you'll need to create or map connections for _Common Data Service (current environment)_ and _Power Platform for Admins_.  
 ![import1](https://user-images.githubusercontent.com/14048382/112363266-2dbe5500-8d3a-11eb-9a15-32812f76aab0.png)
    * _If you import using the classic import process, the flows will be off by default, and will need to be manually updated and turned on._
 3. Once installed, you'll be able to access the Action Buttons and other related entities within the Action Buttons app. It is also recommended to install the [Sample Data](#sample-data) (next section) as this includes some useful buttons and dialogs to help you build action buttons.
 
 # Sample Data
-[Placeholder]
+[Download sample data](https://github.com/PaulNieuwelaar/alertjs/releases/download/v0.1-beta/SampleData.zip)
+The sample data includes 6 entity XML files, which can be imported individually in the order of Action Buttons, Dialogs, Dialog Actions, Dialog Conditions, Dialog Fields, Dialog Buttons. Or import the whole zip file and Dynamics 365 will sort out the dependencies/order.
+
+3x Action Buttons are included in the sample data:
+* **Quick Add Contact**
+_Displays a dialog to quickly add a contact to the selected account by capturing the first name, last name, and email address, then triggers a cloud flow with the captured inputs._
+This example shows you a simple-end to-end process using an action button, dialog, and flow, plus several other conditional actions, including validation to only be used on active accounts, and also to enforce a first or last name is entered.
+    * After installing the sample data, you'll need to manually update the Flow Trigger URL on the Dialog Action named: '```Trigger flow, then show success dialog```'. This should be updated to the HTTP POST URL from the example flow included in the Action Buttons solution, named: '```Account - Quick Add Contact (Action Button Example)```'. This URL is different for each environment.  
+![](https://user-images.githubusercontent.com/14048382/111963087-0019b600-8b58-11eb-8394-3f482887cc14.png)
+* **Preview Dialog**
+_Previews the selected dialog, without passing through any selected records._
+This is just a really useful button to have while editing a Dialog, as you can quickly preview the dialog without having to navigate away from where you are, so you can quickly validate you've got your dialog looking right.
+* **Create Flow from Template**
+_Create a new Cloud Flow with an example HTTP Trigger and sample body._
+Another really useful button to have. While on a Dialog Action, you can use this button to trigger the creation of a new Cloud Flow with all the default paramaters from the current dialog passed through by default. There's also a toggleable field on the form which triggers the same logic.
+    * Once a cloud flow has been created, you need to copy the HTTP POST URL back to the Flow Trigger URL.
 
 # Entities
 ## Action Buttons
@@ -198,7 +212,7 @@ Actions.triggerHttpFlow(flowUrl, responseObj, formContext, successCallback, erro
 
 ### Parameters
 **flowUrl**
-* **Type: String.** The HTTP POST URL obtained from a Power Automate Flow trigger step 'When a HTTP request is received'.
+* **Type: String.** The HTTP POST URL obtained from a Power Automate Flow trigger step 'When a HTTP request is received'.  
 ![](https://user-images.githubusercontent.com/14048382/111963087-0019b600-8b58-11eb-8394-3f482887cc14.png)
 ```javascript
 "https://prod-13.australiasoutheast.logic.azure.com:443/workflows/xxxx/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=xxxx"
