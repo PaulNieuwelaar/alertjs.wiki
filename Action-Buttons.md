@@ -1,4 +1,5 @@
 
+
 ***
 ### <u>/!\\</u> Action Buttons is in beta. [Download](https://github.com/PaulNieuwelaar/alertjs/releases/tag/v0.1-beta) the solution and sample data to try it out, or [Contact us](https://www.magnetismsolutions.com/contact-us) for more information and feedback.
 ***
@@ -6,16 +7,18 @@
 * [Overview](#overview)
 * [Installation](#installation)
 * [Sample Data](#sample-data)
-* [Entities](#entities)
+* [Entities](#entities-tables)
 	* [Action Buttons](#action-buttons)
 	* [Dialogs](#dialogs)
 	* [Dialog Fields](#dialog-fields)
 	* [Dialog Buttons](#dialog-buttons)
 	* [Dialog Actions](#dialog-actions)
-		* [Flow URL](#flow-url)
+		* [Flow Trigger URL](#flow-trigger-url)
 		* [Child Dialog](#child-dialog)
 		* [JavaScript Function](#javascript-function)
 	* [Dialog Conditions](#dialog-conditions)
+* [Dynamic Placeholders](#dynamic-placeholders)
+* [Security](#security)
 * [Advanced Functions](#advanced-functions)
 	* [triggerActionButton](#triggeractionbutton)
 	* [triggerDialog](#triggeractionbutton)
@@ -71,10 +74,22 @@ _Create a new Cloud Flow with an example HTTP Trigger and sample body._
 Another really useful button to have. While on a Dialog Action, you can use this button to trigger the creation of a new Cloud Flow with all the default paramaters from the current dialog passed through by default. There's also a toggleable field on the form which triggers the same logic.
     * Once a cloud flow has been created, you need to copy the HTTP POST URL back to the Flow Trigger URL.
 
-# Entities
+# Entities (Tables)
+These entities are all available from within the Action Buttons app, provided with the solution.
 ## Action Buttons
-[Placeholder]
+Published Action Buttons will display in the Actions menu on the specified entity, depending on the Display Area. The Actions menu will only appear on an entity form/view if there is 1 or more published action button with a matching display area.
 
+Action Buttons have the following fields:
+* **Entity Name** (required) - The entity schema name to display this action on. Has autocomplete to help select/enter the correct name. Must be a valid entity name.
+* **Display Area** (required) - Specify where to display the button, and whether one or more records need to be selected. This is a multi select optionset, so each action button can be displayed in multiple different areas, e.g. form and views.
+* **Button Group Name** - The name of the group to display the button under in the Actions flyout menu for the specified entity.
+* **Button Icon** - Display a custom icon next to the button in the Actions menu. Web resources should be prefixed with '$webresource:' (SVG images preferred). Microsoft's Modern Images like 'Assign' can also be used. Has autocomplete to help select/enter an image web resource, however this is just a guide, and can be ignored if using a Modern Image.
+* **Button Name** (required) - The name of the button displayed in the Actions flyout on the specified entity form. This is the primary field for the entity.
+* **Status Reason** - Activated action buttons will be displayed on the associated entity. Draft will be removed. Set to Activated by default when creating a new action button.
+* **Description** - Provide a description about what this action button does. This description does NOT display to users when using the action buttons, and is only for information purposes when editing action buttons.
+* **Owner** - You can control access to action buttons by assigning ownership to a specific user or team, or sharing the action button with users or teams.
+
+Each Action Button should have at least 1x [Action](#dialog-actions) associated. Actions associated to an Action Button allow you to perform pre-validation before displaying a dialog, or directly call a flow without prompting for any inputs or confirmation first. This can also be useful when triggering custom JavaScript functions.
 ## Dialogs
 [Placeholder]
 
@@ -85,19 +100,57 @@ Another really useful button to have. While on a Dialog Action, you can use this
 [Placeholder]
 
 ## Dialog Actions
-[Placeholder]
+Dialog Actions are associated to either a [Dialog Button](#dialog-buttons), or an [Action Button](#action-buttons). Each Action Button or Dialog Button can have multiple Dialog Actions associated to it. In these instances, the first Dialog Action whose conditions are met will be executed (starting from the lowest Order).
 
-### Flow URL
-[Placeholder]
+This allows you to perform validation before triggering the next step in a process, or to create branching based on previous inputs.
+
+Dialog Actions have the following fields:
+* **Order** - The order of execution where multiple actions exist for the same button. The first action meeting the conditions will be exeucted. Lowest are validated first.
+* **Name** (required) - A friendly name to help identify what this action does.
+* **Rule Logic** - Specifies how the associated conditions are evaluated. AND = All conditions must be true. OR = 1 or more conditions must be true.
+* **Flow Trigger URL** - The URL of an HTTP request triggered Flow. Response data from the Dialog is sent to the flow when this button is clicked, and the conditions are met.
+* **Child Flow** - Select a child dialog to run when this button is clicked, and the conditions are met. Used to perform paging, branching, or custom validation.
+* **Create Flow from Template** - Used to trigger the creation of a new templated flow.
+* **Flow Editor URL** - Used for editing purposes only. Automatically set when using 'Create Flow from Template'. The Flow URL for the HTTP trigger must still be set manually.
+* **JavaScript Web Resource** - The name of a web resource to load. This is only required if the web resource isn't already loaded onto the form. If set without a JavaScript Function, the next action is also triggered. Autocompletes to help select the correct name.
+* **JavaScript Function** - Executes a custom JavaScript function with the response object from the action/dialog, and the formContext. The JavaScript Web Resource field should also be set if not already loaded on the form.
+
+Each Dialog Action can have 1 or more of the following actions:
+
+### Flow Trigger URL
+The HTTP POST URL obtained from a Power Automate Flow trigger step 'When a HTTP request is received'.  
+![](https://user-images.githubusercontent.com/14048382/111963087-0019b600-8b58-11eb-8394-3f482887cc14.png)
+Use this at the end of your process to capture all the inputs and data collected from the action button or dialog(s), and pass it through to the flow for further processing. Use the 'Create Flow from Template' toggle field on the form to automatically generate a new flow, using all the inputs from the dialog (if applicable).
+The following properties are always passed through to the flow, in addition to any custom Dialog Fields:
+* **_entityType** (string) - The entity schema name the action button was initiated from.
+* **_entityIds** (Array of strings) - The ID of selected records the action button was run for. This can be empty, depending on the Display Areas for the Action Button.
+* **_entityId** (string or null) - The ID of the selected record, if exactly 1 record was selected. Useful for simple action buttons where you know only a single record will be selected, so you don't need to apply-for-each.
+* **_userId** (string) - The ID of the user who triggered the action button.
+* **_parentType** (string or null) - The entity schema name of the parent entity, when the action button is used from a subgrid.
+* **_parentId** (string or null) - The ID of the parent entity, when the action button is used from a subgrid.
+
+_Note: If you provide a Response step at the end of your flow, the system will wait for the flow to complete. Otherwise if there is no Response step, the flow will fire off in the background._
 
 ### Child Dialog
-[Placeholder]
+A lookup to a Dialog record. Use this to display a dialog as the next step in the process. Can be used to create multiple pages within a process, or branching down different paths. Responses from previous dialogs can be passed between pages, so all data can be collected and sent to a flow at the end of the process.
+
+If used with a Flow URL in the same action, the dialog will only be displayed after the flow response has been received. You can use the dynamic placeholder value {{flow.response}} in your child dialog to use the custom flow response. This is useful when displaying a success dialog where a flow is returning some important information to display back to the user.
 
 ### JavaScript Function
-[Placeholder]
+Use this, along with the JavaScript Web Resource field, to specify a custom JavaScript function to be executed when the button is selected. If used with the Flow URL action, it will execute after the flow response is received, and will include the flow response in the responseObj. The function should accept 2 paramaters:
+* **responseObj** (Object) - Contains all the inputs from the process, including the ```_userId```, ```_entityType``` and ```_entityIds```. Also includes ```flow.response``` if used with the Flow URL action. Any fields from dialogs will also be included as a key/value pair, where the key is the Dialog Field ID, and the value is the value entered by the user (the data type will depend on the type of field used).
+* **formContext** (Object) - The formContext obtained from the form or view.
 
 ## Dialog Conditions
 [Placeholder]
+
+# Dynamic Placeholders
+{{placeholder}}
+
+# Security
+2x Security Roles are included in the solution:
+* **Action Button Editor** - Users with this role have access to create action buttons, dialogs, and all associated config record types for themselves. Users can only create and edit records they own, or have shared access to. These users also have access to the Action Buttons app, where they can access the config records.
+* **Action Button User** - Users with this role have access to use action buttons and dialogs, but cannot create or modify the config records. Users will need this role in order to see and use the Actions menu.
 
 # Advanced Functions
 These functions are used internally when an action button or dialog button is clicked, and are made available externally as well for developers to call these steps manually. These can be used in the 'JavaScript Function' callback from an action button or dialog. These can also be used anywhere else in your solution by adding a reference to ```mag_/js/actions.ribbon.js```. A reference will also need to be added for ```mag_/js/alert.js``` if an action button wasn't clicked prior, and your action button has a child dialog action. Both of these libraries are automatically loaded when an action button is clicked from the Actions flyout menu.
