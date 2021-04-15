@@ -137,9 +137,10 @@ A lookup to a Dialog record. Use this to display a dialog as the next step in th
 If used with a Flow URL in the same action, the dialog will only be displayed after the flow response has been received. You can use the dynamic placeholder value {{flow.response}} in your child dialog to use the custom flow response. This is useful when displaying a success dialog where a flow is returning some important information to display back to the user.
 
 ### JavaScript Function
-Use this, along with the JavaScript Web Resource field, to specify a custom JavaScript function to be executed when the button is selected. If used with the Flow URL action, it will execute after the flow response is received, and will include the flow response in the responseObj. The function should accept 2 paramaters:
-* **responseObj** (Object) - Contains all the inputs from the process, including the ```_userId```, ```_entityType``` and ```_entityIds```. Also includes ```flow.response``` if used with the Flow URL action. Any fields from dialogs will also be included as a key/value pair, where the key is the Dialog Field ID, and the value is the value entered by the user (the data type will depend on the type of field used).
+Use this, along with the JavaScript Web Resource field, to specify a custom JavaScript function to be executed when the button is selected. If used with the Flow URL action, it will execute after the flow response is received, and will include the flow response in the responseObj. The function accepts up to 3 paramaters:
 * **formContext** (Object) - The formContext obtained from the form or view.
+* **responseObj** (Object) - Contains all the inputs from the process, including the ```_userId```, ```_entityType``` and ```_entityIds```. Any fields from dialogs will also be included as a key/value pair, where the key is the Dialog Field ID, and the value is the value entered by the user (the data type will depend on the type of field used).
+* **flowResponse** (String) - If used with the Flow URL action, this will contain the response text from the flow.
 
 ## Dialog Conditions
 [Placeholder]
