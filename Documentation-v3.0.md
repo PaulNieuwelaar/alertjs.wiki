@@ -1,7 +1,3 @@
-
-
-### For version 2.1 documentation, [click here](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation).
-
 [Check out some working examples of common use cases.](https://paulnieuwelaar.github.io/alertjs/AlertJS/Sample/html/demo.html)
 
 # Contents
