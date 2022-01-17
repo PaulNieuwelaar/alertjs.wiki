@@ -760,7 +760,7 @@ new Dialog(options).get()
 ```
 ### Options
 See how to create the [Base Dialog object](#base-dialog-object) above for more info on setting these options.
-   * **id** (defaults to ```""```, i.e. empty string)
+   * **[id](#id)** (defaults to ```""```, i.e. empty string)
 ### Return type
 * **Type: jQuery object.** The jQuery object wrapper for a particular dialog being displayed.
 ### Example
