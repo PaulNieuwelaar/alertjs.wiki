@@ -42,8 +42,8 @@
 * [Deprecated functions](#deprecated-functions)
 
 # Installation & Usage
-1. Download and install the managed solution. If updating from the v2.1 unmanaged solution, you will need to delete the solution (not the components) before importing the new managed solution. If you've previously created the alert.js files using your own publisher prefix, it is recommended that you replace these with the 'mag_' files contained in the managed solution for better support going forward, however if you need to keep using your own prefix for now, [get in contact with us](https://www.magnetismsolutions.com/contact-us) to discuss options.
-1. [Purchase a production license](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365?SQF_SOURCE=GithubDocs#buynow), or continue to use the full feature trial version for 30 days in your production environment. Dev and test environments do not require a license.
+1. Download and install the managed solution using our [Free Trial form](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365?SQF_SOURCE=GithubDocs#trial).
+1. [Purchase a production license](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365?SQF_SOURCE=GithubDocs#buynow), or continue to use the full feature trial version for 30 days.
 1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the alert.js functions.
 1. Add a reference to the alert.js web resource on your form or view (the other required files are loaded automatically).
    * For forms, this is simply added through the form properties.
