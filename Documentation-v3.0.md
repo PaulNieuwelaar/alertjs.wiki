@@ -1,5 +1,3 @@
-
-# Dialog Builder Documentation
 * [Download Dialog Builder latest version](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365?SQF_SOURCE=Documentation#trial)
 * [Dialog Builder release notes](https://www.magnetismsolutions.com/releases/dialog-builder)
 
