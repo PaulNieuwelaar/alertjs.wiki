@@ -5,6 +5,7 @@
 * [Installation and Usage](#installation-and-usage)
 * [Code Samples](#code-samples)
 * [Base Dialog object](#base-dialog-object)
+   * [id](#id)
    * [title](#title)
    * [message](#message)
    * [content](#content)
@@ -25,7 +26,6 @@
    * [iframeUrl](#iframeurl)
    * [iframeContent](#iframecontent)
    * [iframeQueryStrings](#iframequerystrings)
-   * [id](#id)
 * [Adding additional options](#adding-additional-options)
 * Functions:
    * [show](#show)
@@ -88,42 +88,48 @@ var dialog = new Dialog(options)
 ```
 ## Parameters
 ### options
-**Type: Object.** An object containing all the options for displaying this dialog. The object contains the following attributes:
+**Object** _(recommended)_. An object containing all the options for displaying this dialog. The object can contain the following attributes:
+#### id
+* **String** _(recommended)_. Set a custom ID to allow you to stack multiple dialogs without the previous being overwritten.
+  ```javascript
+  "saleDialog"
+  ```
+  
 ####  title
-* **Type: String.** The main (large) text to display inside the message. This should not exceed a single line on the dialog.
+* **String** _(recommended)_. The main (large) text to display inside the message. This should not exceed a single line on the dialog.
   ```javascript
    "Would you like to create a sale?"
    ```
 
 #### message
-* **Type: String.** The sub-heading (smaller) text to display directly below the title. This should not exceed a single line on the dialog. 
+* **String** _(optional)_. The sub-heading (smaller) text to display directly below the title. This should not exceed a single line on the dialog. 
   ```javascript
   "This will create and open the new sale record."
   ```
 
 ####  content
-* **Type: String or Element.** This displays below the title, message, and icon, and fills the remaining space on the dialog (centered vertically). This value accepts HTML strings, and also HTML elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc spanning multiple lines, displaying a scrollbar as needed. Note: use the htmlEncode function to display things like XML.
+* **String or HTML Element** _(optional)_. This displays below the title, message, and icon, and fills the remaining space on the dialog (centered vertically). This value accepts HTML strings, and also HTML elements, so if you want to display more complex messages, you can pass in custom HTML. You can also display plugin traces or error messages here, or even create more complex HTML objects like iframes etc spanning multiple lines, displaying a scrollbar as needed. Note: use the htmlEncode function to display things like XML.
   ```javascript
   "This will create and open the new sale record."
   ```
 
 #### fields
-* **Type: Array of Objects.** The fields to display inside the dialog. Each type of field is constructed differently.
+* **Array of Objects** _(optional)_. The fields to display inside the dialog. Each type of field is constructed differently.
    * **new Dialog.Group(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the group.
-         * **inline**: bool. Sets the label to be aligned above the group (like a section), or beside the group inline (like a field). Defaults to ```false```.
-         * **fields**: Array of Objects. The fields to display inside the group. These fields are created exactly as above.
-         * **columns**: String or Number. Allows for settings the "columns" CSS property on the group to display fields in more than 1 column, and optionally with a min width, e.g. "100px 2". If not specified, group fields will display in a single column by default.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
+      * **options**: Object _(required)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(optional)_. The label text above the group.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the group (like a section), or beside the group inline (like a field). Defaults to ```false```.
+         * **fields**: Array of Objects _(required)_. The fields to display inside the group. These fields are created exactly as above.
+         * **columns**: String or Number _(optional)_. Allows for settings the "columns" CSS property on the group to display fields in more than 1 column, and optionally with a min width, e.g. "100px 2". If not specified, group fields will display in a single column by default.
+      * **extraAttributes**: Object _(optional)_. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
    * **new Dialog.Input(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
-         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
-         * **value**: The default value for the input. The type of object depends on the 'type' used for this input. E.g. 'number' takes a Number, 'date' and 'datetime-local' take a Date object, 'text' takes a String, and 'radio' or 'checkbox' take a bool.
-         * **type**: String. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
+      * **options**: Object _(recommended)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(recommended)_. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: any _(optional)_. The default value for the input. The type of object depends on the 'type' used for this input. E.g. 'number' takes a Number, 'date' and 'datetime-local' take a Date object, 'text' takes a String, and 'radio' or 'checkbox' take a bool.
+         * **type**: String _(optional)_. The type of HTML input to use. This will default to 'text' if not specified. Any HTML input type can be used, but the following are supported:
             * **text**
             * **number**. Specify 'min' and 'max' etc using extraAttributes.
             * **date**. Does not display a date picker in Internet Explorer.
@@ -132,52 +138,52 @@ var dialog = new Dialog(options)
             * **checkbox**
             * **file**. Specify 'multiple' using extraAttributes.
             * **range**
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
+      * **extraAttributes**: Object _(optional)_. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
    * **new Dialog.MultiLine(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
-         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
-         * **value**: String. The default value for the text area.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the text area. This can include things like: ```{ maxlength: 200 }``` to set a max length on the text area. Or ```{ style: "height: 200px" }``` to set a custom height for the text area.
+      * **options**: Object _(recommended)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(recommended)_. The label text above the field. If no label is provided, the text area will be displayed without a label.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: String _(optional)_. The default value for the text area.
+      * **extraAttributes**: Object _(optional)_. Extra HTML attributes that will be added to the text area. This can include things like: ```{ maxlength: 200 }``` to set a max length on the text area. Or ```{ style: "height: 200px" }``` to set a custom height for the text area.
    * **new Dialog.OptionSet(options, extraAttributes)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the option set will be displayed without a label.
-         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
-         * **value**: Number, String, or Array of Strings. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
-         * **options**: Array of Objects. The options to display in the option set. This value uses the same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
-            * **text**. String. The text to display in the option set for this option.
-            * **value**. Number or String. The value returned if this option is selected. Options with a value of ```-1``` (as a number) or ```"null"``` (as a string) will be ignored. Options with a value of ```""``` (empty string) will return a null value if selected.
-            * **title**. String. The text to display in the tooltip when hovering over the option. If not specified, this will default to the option 'text'.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
+      * **options**: Object _(required)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(recommended)_. The label text above the field. If no label is provided, the option set will be displayed without a label.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: Number, String, or Array of Strings _(optional)_. The default value for the option set. This should be the 'value' of the option to select by default. If the 'multiple' additionalAttribute is set, this value can be an Array of Strings to select multiple values by default.
+         * **options**: Array of Objects _(required)_. The options to display in the option set. This value uses the same structure as the .getOptions() function on a CRM optionset field. Each object in the array consists of the following properties:
+            * **text**. String _(required)_. The text to display in the option set for this option.
+            * **value**. Number or String _(required)_. The value returned if this option is selected. Options with a value of ```-1``` (as a number) or ```"null"``` (as a string) will be ignored. Options with a value of ```""``` (empty string) will return a null value if selected.
+            * **title**. String _(optional)_. The text to display in the tooltip when hovering over the option. If not specified, this will default to the option 'text'.
+      * **extraAttributes**: Object _(optional)_. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
    * **new Dialog.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the lookup will be displayed without a label.
-         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
-         * **value**: Array of Lookup Objects. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain '```id```', '```name```', and '```entityType```'. Although this is an Array, only one lookup object is supported.
-         * **entityTypes**: Array of Strings. The entity types to look up. E.g. ```["contact"]``` for a contact lookup, or ```["account", "contact"]``` for a customer lookup.
-         * **disableMru**: bool. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
-         * **allowMultiSelect**: bool. Allows for selecting and returning multiple values from the lookup window.
-         * **callback**: Function. Allows for executing a callback function immediately after a lookup value is selected, i.e. to automatically trigger the next step in a process. The first parameter of this function is the Array of selected Lookup Objects, with the same structure as a CRM lookup using .getValue(). The lookup object consists of a '```name```', '```id```', and '```entityType```'.
-         * **filters**: Array of Objects. Used to filter the lookup results. Each object in the array contains the following attributes:
-            * **filterXml**: String. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
-            * **entityLogicalName**: String. The entity type to apply this filter to.
-      * **extraAttributes**: Object. Extra HTML attributes that will be added to the lookup text box.
+      * **options**: Object _(required)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(recommended)_. The label text above the field. If no label is provided, the lookup will be displayed without a label.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: Array of Lookup Objects _(optional)_. The default value for the lookup. This should follow the exact same structure as CRM when using .getValue() from a lookup field. The lookup object should contain '```id```', '```name```', and '```entityType```'. Although this is an Array, only one lookup object is supported.
+         * **entityTypes**: Array of Strings _(required)_. The entity types to look up. E.g. ```["contact"]``` for a contact lookup, or ```["account", "contact"]``` for a customer lookup.
+         * **disableMru**: bool _(optional)_. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
+         * **allowMultiSelect**: bool _(optional)_. Allows for selecting and returning multiple values from the lookup window.
+         * **callback**: Function _(optional)_. Allows for executing a callback function immediately after a lookup value is selected, i.e. to automatically trigger the next step in a process. The first parameter of this function is the Array of selected Lookup Objects, with the same structure as a CRM lookup using .getValue(). The lookup object consists of a '```name```', '```id```', and '```entityType```'.
+         * **filters**: Array of Objects _(optional)_. Used to filter the lookup results. These are added on top of the default lookup view filters. Each object in the array contains the following attributes:
+            * **filterXml**: String _(required)_. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
+            * **entityLogicalName**: String _(required)_. The entity type to apply this filter to.
+      * **extraAttributes**: Object _(optional)_. Extra HTML attributes that will be added to the lookup text box.
    * **new Dialog.Custom(options)**
-      * **options**: Object. The options for the field. The following properties can be set.
-         * **id**: String. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
-         * **label**: String. The label text above the field. If no label is provided, the text area will be displayed without a label.
-         * **inline**: bool. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
-         * **value**: String or HTML Element. The custom HTML or element to display in place of the field. This can be static text, HTML, or a combination.
+      * **options**: Object _(recommended)_. The options for the field. The following properties can be set.
+         * **id**: String _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
+         * **label**: String _(optional)_. The label text above the field. If no label is provided, the text area will be displayed without a label.
+         * **inline**: bool _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
+         * **value**: String or HTML Element _(recommended)_. The custom HTML or element to display in place of the field. This can be static text, HTML, or a combination.
 
   ```javascript
   [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
   ```
 
 #### buttons
-* **Type: Array of Dialog.Button objects.** The buttons to display inside the dialog. If this is set to null, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the dialog can only be dismissed using the 'X' or the [close](#close) function. Note: the default OK button is not displayed when using [showIFrame](#showiframe) or [showWebResource](#showwebresource).
+* **Type: Array of Dialog.Button objects** _(optional)_. The buttons to display inside the dialog. If this is not set, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the dialog can only be dismissed using the 'X' or the [close](#close) function. Note: the default OK button is not displayed when using [showIFrame](#showiframe), [showWebResource](#showwebresource), or [showCanvasApp](#showcanvasapp).
   ```javascript
   [
       new Dialog.Button("Create Sale", createSaleFunction, true),
@@ -186,15 +192,15 @@ var dialog = new Dialog(options)
   ```
   * Each Dialog.Button object should be created using the following properties:
   * ```new Dialog.Button(label, callback, setFocus, preventClose)```
-    * **label (String)**: The text to display on the button.
-    * **callback (function)**: A custom function to call when the button is clicked. A callback is not required, as the button can still close the dialog by default (unless you specify otherwise). Can be used with [showAsync](#showAsync) to perform validation while the dialog stays open (e.g. with preventClose = ``true``).
+    * **label**: String _(required)_. The text to display on the button.
+    * **callback**: Function _(optional)_. A custom function to call when the button is clicked. A callback is not required, as the button can still close the dialog by default (unless you specify otherwise). Can be used with [showAsync](#showAsync) to perform validation while the dialog stays open (e.g. with preventClose = ``true``).
       * **Parameters**:  This function takes a single input parameter, which contains either the prompt responses returned by [getPromptResponses](#getpromptresponses) when using the [show](#show) method with [fields](#fields), or the iFrame window returned by [getIFrameWindow](#getiframewindow) when using [showIFrame](#showiframe) and [showWebResource](#showwebresource).
-      * **Return type:** Return ``false`` when using [showAsync](#showAsync) to prevent the promise from firing, e.g. to allow validation to run inside the button callback while the main dialog stays open.
-    * **setFocus (bool)**: Specify whether this button should have focus set to it by default, i.e. to allow pressing 'enter' to fire the button command. If there is only one button, focus is automatically set to the button, unless you explicitly set this to false. Buttons with setFocus set to true will display as a 'blue' primary button.
-    * **preventClose (bool)**: Specify whether this button should not close the dialog after executing the callback function. By default, if this value is not specified, the dialog will be automatically closed after clicking the button. Set this to true if you want to keep the dialog open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the dialog.
+      * **Return type**: Return ``false`` when using [showAsync](#showAsync) to prevent the promise from firing, e.g. to allow validation to run inside the button callback while the main dialog stays open.
+    * **setFocus**: bool _(optional)_. Specify whether this button should have focus set to it by default, i.e. to allow pressing 'enter' to fire the button command. If there is only one button, focus is automatically set to the button, unless you explicitly set this to false. Buttons with setFocus set to true will display as a 'blue' primary button.
+    * **preventClose**: bool _(optional)_. Specify whether this button should not close the dialog after executing the callback function. By default, if this value is not specified, the dialog will be automatically closed after clicking the button. Set this to true if you want to keep the dialog open, for example if your button does something like the 'download log' for CRM errors, where you want to keep the error open, or if you want to run some validation before closing the dialog.
 
 #### icon
-* **Type: String.** The icon to display beside the message. This can display a static icon by passing in one of the values below, or a custom image can be displayed by passing in a full URL to an image, or a relative URL to a web resource etc.
+* **Type: String** _(optional)_. The icon to display beside the message. This can display a static icon by passing in one of the values below, or a custom image can be displayed by passing in a full URL to an image, or a relative URL to a web resource etc.
   * **ERROR**: Message will display an error icon.
   * **WARNING**: Message will display a warning icon.
   * **INFO**: Message will display an info icon.
@@ -209,85 +215,85 @@ var dialog = new Dialog(options)
   ```
 
 #### width
-* **Type: Number or String.** The width of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 500px.
+* **Type: Number or String** _(optional)_. The width of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 500px.
   ```javascript
   500
   ```
 
 #### height
-* **Type: Number or String.** The height of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 250px. If the message content exceeds the height of the dialog, a scroll bar will be added allowing the user to read the whole message, and copy the content if needed.
+* **Type: Number or String** _(optional)_. The height of the dialog in pixels, or represented as a CSS string (e.g. "200px" or "90%"). If not specified, this will default to 250px. If the message content exceeds the height of the dialog, a scroll bar will be added allowing the user to read the whole message, and copy the content if needed.
   ```javascript
   250
   ```
 
 #### preventClose
-* **Type: bool.** Specify whether the 'X' to close the dialog should be hidden, preventing the user from closing the dialog without using one of the specified buttons. By default the 'X' will be displayed, so to hide the 'X', set this to true.
+* **Type: bool** _(optional)_. Specify whether the 'X' to close the dialog should be hidden, preventing the user from closing the dialog without using one of the specified buttons. By default the 'X' will be displayed, so to hide the 'X', set this to true.
   ```javascript
   true
   ```
 
 #### allowDismiss
-* **Type: bool.** Specify whether to allow the user to dismiss/cancel the dialog by clicking outside of the dialog. If this is set to true, clicking anywhere outside of the dialog will perform a 'hide' on the topmost dialog, without firing any button callbacks. This performs similar to clicking the 'X' in the top right corner. By default, clicking outside of the dialog will not close the dialog, so to enable this for a specific dialog, set this to true.
+* **Type: bool** _(optional)_. Specify whether to allow the user to dismiss/cancel the dialog by clicking outside of the dialog. If this is set to true, clicking anywhere outside of the dialog will perform a 'hide' on the topmost dialog, without firing any button callbacks. This performs similar to clicking the 'X' in the top right corner. By default, clicking outside of the dialog will not close the dialog, so to enable this for a specific dialog, set this to true.
   ```javascript
   true
   ```
 
 #### padding
-* **Type: Number or String.** Specify custom padding around the popup in pixels, or as a CSS string (e.g. "20px" or "10px 20px"). If not specified, or set to null, this will default to 20px for standard dialogs and prompts, and 10px for iframes and web resources.
+* **Type: Number or String** _(optional)_. Specify custom padding around the popup in pixels, or as a CSS string (e.g. "20px" or "10px 20px"). If not specified, or set to null, this will default to 20px for standard dialogs and prompts, and 10px for iframes and web resources.
   ```javascript
   20
   ```
 
 #### fullscreen
-* **Type: bool.** Setting this to true will cause the dialog to expand to 100% of the available screen size. This overrides the width and height properties.
+* **Type: bool** _(optional)_. Setting this to true will cause the dialog to expand to 100% of the available screen size. This overrides the width and height properties.
   ```javascript
   true
   ```
 
 #### preventResize
-* **Type: bool.** Setting this to true will hide and disable the fullscreen/restore button on dialogs, and also prevents manually resizing the dialog (dragging from the bottom corner).
+* **Type: bool** _(optional)_. Setting this to true will hide and disable the fullscreen/restore button on dialogs, and also prevents manually resizing the dialog (dragging from the bottom corner).
   ```javascript
   true
   ```
 
 #### columns
-* **Type: String or Number.** Allows for settings the "columns" CSS property on the dialog to display fields in more than 1 column, and optionally with a min width, e.g. "100px 2". If not specified, dialog fields will display in a single column by default.
+* **Type: String or Number** _(optional)_. Allows for settings the "columns" CSS property on the dialog to display fields in more than 1 column, and optionally with a min width, e.g. "100px 2". If not specified, dialog fields will display in a single column by default.
   ```javascript
   "100px 2"
   ```
 
 #### color
-* **Type: String.** Set the primary color of the title and buttons. This should be a hex code, but other valid CSS color strings are accepted. If not specified, this will default to the CRM theme's main color.
+* **Type: String** _(optional)_. Set the primary color of the title and buttons. This should be a hex code, but other valid CSS color strings are accepted. If not specified, this will default to the CRM theme's main color.
   ```javascript
   "#666666"
   ```
 
 #### canvasAppName
-* **Type: String.** The unique name of a canvas app from the current environment to display in an iframe. This can be obtained from a solution, and is the 'Name' of the app component. Canvas app unique names are persisted when deployed across environments.
+* **Type: String** _(optional)_. The unique name of a canvas app from the current environment to display in an iframe. This can be obtained from a solution, and is the 'Name' of the app component. Canvas app unique names are persisted when deployed across environments.
   ```javascript
   "mag_appname_9d035"
   ```
 
 #### webResourceName
-* **Type: String.** The schema name of an HTML web resource to display inside the dialog.
+* **Type: String** _(optional)_. The schema name of an HTML web resource to display inside the dialog.
   ```javascript
   "mag_/html/config.html"
   ```
 
 #### iframeUrl
-* **Type: String.** The URL of a webpage to display inside the dialog as an iframe. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. 
+* **Type: String** _(optional)_. The URL of a webpage to display inside the dialog as an iframe. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. 
   ```javascript
   "https://www.bing.com"
   ```
 
 #### iframeContent
-* **Type: String.** Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc.
+* **Type: String** _(optional)_. Custom HTML to display inside the iframe. Ideally, this should be an entire HTML page, including the body and head tags etc.
 ```javascript
 "<p>This is inserted into the iframe document.</p>"
 ```
 
 #### iframeQueryStrings
-* **Type: Object.** Set the query string parameters to append to the iframe URL. Each Object key is a new query string parameter, and the Object value is the query string value. This can be used with ```canvasAppName```, ```webResourceName```, or ```iframeUrl``` options. 
+* **Type: Object** _(optional)_. Set the query string parameters to append to the iframe URL. Each Object key is a new query string parameter, and the Object value is the query string value. This can be used with ```canvasAppName```, ```webResourceName```, or ```iframeUrl``` options. 
   ```javascript
   {
       someVar1: "value1",
@@ -296,12 +302,6 @@ var dialog = new Dialog(options)
   ```
   Note: Web resource query strings are all added to a 'data' parameter, rather than being added separately ([see MS docs](https://learn.microsoft.com/en-us/dynamics365/customerengagement/on-premises/developer/sample-pass-multiple-values-web-resource-through-data-parameter?view=op-9-1)), e.g.: ```?data=someVar1%3Dvalue1%26someVar2%3D2```.
   Canvas app and regular iframe query strings are added directly, e.g.: ```?someVar1=value1&someVar2=2```.
-
-#### id
-* **Type: String.** Set a custom ID to allow you to stack multiple dialogs without the previous being overwritten.
-  ```javascript
-  "saleDialog"
-  ```
 
 # Adding additional options
 Once you've created a new Dialog() object, you can add additional options at any time. Each of the 'options' attributes can also be used as a function on the base Dialog object. These will automatically update the values on a dialog that has already been shown, and can be chained together.
@@ -330,7 +330,8 @@ dialog.show()
 #### dialog
 * Created with ```new Dialog(options)```. See how to create the [Base Dialog object](#base-dialog-object) for more info.
 * The following options are supported with this method:
-   * **[title](#title)** (defaults to ```""```, i.e. empty string)
+   * **[id](#id)** (defaults to ```""```, i.e. empty string)
+   * **[title](#title)** _Recommended_  (defaults to ```""```, i.e. empty string)
    * **[message](#message)** (defaults to ```""```, i.e. empty string)
    * **[content](#content)** (defaults to ```""```, i.e. empty string)
    * **[fields](#fields)** (defaults to ```null```, i.e. no fields)
@@ -350,7 +351,6 @@ dialog.show()
    * **[iframeUrl](#iframeurl)** (defaults to ```null```)
    * **[iframeContent](#iframecontent)** (defaults to ```null```)
    * **[iframeQueryStrings](#iframequerystrings)** (defaults to ```null```, i.e. none)
-   * **[id](#id)** (defaults to ```""```, i.e. empty string)
 
 ### Return type
 * **Type: Dialog object.** Returns the base ```dialog``` object used to create the dialog.
@@ -403,13 +403,13 @@ dialog.addField(field, insertAtIndex)
 * Created with ```new Dialog(options)```. See how to create the [Base Dialog object](#base-dialog-object) for more info.
 
 #### field
-* **Type: Object.** A single [Field](#fields) object to add to the dialog. If the field ```id``` matches an existing field, it overwrites the existing field, otherwise it is added as a new field. This can be any field type, including Group.
+* **Type: Object** _(required)_. A single [Field](#fields) object to add to the dialog. If the field ```id``` matches an existing field, it overwrites the existing field, otherwise it is added as a new field. This can be any field type, including Group.
 ```javascript
 new Dialog.Input({ id: "input", label: "Field name" })
 ```
 
 #### insertAtIndex
-* **Type: Number.** An optional parameter to specify the position of the field to be placed within the dialog in relation to other fields (i.e. ```0``` inserts the field at the start). If not specified, it will maintain its position (for updates), or be appended to the end of the dialog (for new).
+* **Type: Number** _(optional)_. Specify the position of the field to be placed within the dialog in relation to other fields (i.e. ```0``` inserts the field at the start). If not specified, it will maintain its position (for updates), or be appended to the end of the dialog (for new).
 ```javascript
 0
 ```
@@ -440,7 +440,7 @@ dialog.removeField(id)
 * Created with ```new Dialog(options)```. See how to create the [Base Dialog object](#base-dialog-object) for more info.
 
 #### id
-* **Type: String or Number.** The ```id``` (string), or index (number) of an existing field to remove from the dialog.
+* **Type: String or Number** _(required)_. The ```id``` (string), or index (number) of an existing field to remove from the dialog.
 ```javascript
 "fieldID"
 ```
@@ -521,13 +521,13 @@ dialog.showCanvasApp(appUniqueName, additionalQueryParams)
    * **[id](#id)** (defaults to ```""```, i.e. empty string)
 
 #### appUniqueName
-* **Type: String.** The unique name of the canvas app. Overwrites the [canvasAppName](#canvasappname) Dialog option. This can be obtained from a solution, and is the 'Name' of the app component. Canvas app unique names are persisted when deployed across environments.
+* **Type: String** _(required)_. The unique name of the canvas app. Overwrites the [canvasAppName](#canvasappname) Dialog option. This can be obtained from a solution, and is the 'Name' of the app component. Canvas app unique names are persisted when deployed across environments.
 ```javascript
 "mag_appname_9d035"
 ```
 
 #### additionalQueryParams
-* **Type: Object.** Optional additional query string parameters to pass to the canvas app. Overwrites the [iframeQueryStrings](#iframequerystrings) Dialog option. Each Object key is a new query string parameter, and the Object value is the query string value.
+* **Type: Object** _(optional)_. Additional query string parameters to pass to the canvas app. Overwrites the [iframeQueryStrings](#iframequerystrings) Dialog option. Each Object key is a new query string parameter, and the Object value is the query string value.
 ```javascript
 {
     someVar1: "value1",
@@ -584,7 +584,7 @@ To access CRM components from inside the web resource document, i.e. to execute 
    * **[id](#id)** (defaults to ```""```, i.e. empty string)
 
 #### webResourceName
-* **Type: String.** The schema name of the HTML web resource to display inside the dialog. Overwrites the [webResourceName](#webresourcename) Dialog option. Additional query string parameters can be added to the web resource URL using the [iframeQueryStrings](#iframequerystrings) Dialog option.
+* **Type: String** _(required)_. The schema name of the HTML web resource to display inside the dialog. Overwrites the [webResourceName](#webresourcename) Dialog option. Additional query string parameters can be added to the web resource URL using the [iframeQueryStrings](#iframequerystrings) Dialog option.
 ```javascript
 "new_/html/tester.html"
 ```
@@ -634,13 +634,13 @@ To access CRM components from inside the iframe document, i.e. to execute some o
    * **[id](#id)** (defaults to ```""```, i.e. empty string)
 
 #### iframeUrl
-* **Type: String.** The URL of the webpage to display inside the dialog. Overwrites the [iframeUrl](#iframeurl) Dialog option. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. This parameter can be set to null if iframeContent is being set.
+* **Type: String** _(recommended)_. The URL of the webpage to display inside the dialog. Overwrites the [iframeUrl](#iframeurl) Dialog option. This webpage must allow being displayed inside an iframe. E.g. ```"http://bing.com"``` works but ```"http://google.com"``` does not. This parameter can be set to null if iframeContent is being set.
 ```javascript
 "http://bing.com"
 ```
 
 #### iframeContent
-* **Type: String.** Custom HTML to display inside the iframe. Overwrites the [iframeContent](#iframecontent) Dialog option. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided.
+* **Type: String** _(optional)_. Custom HTML to display inside the iframe. Overwrites the [iframeContent](#iframecontent) Dialog option. Ideally, this should be an entire HTML page, including the body and head tags etc. This will override the iframeUrl if provided.
 ```javascript
 "<p>This is inserted into the iframe document.</p>"
 ```
@@ -683,7 +683,7 @@ dialog.showPrompt(fields)
    * **[id](#id)** (defaults to ```""```, i.e. empty string)
 
 #### fields
-* **Type: Array of Objects.** The fields to display inside the dialog. Overwrites the [fields](#fields) Dialog option. Each type of field is constructed differently. See the [fields](#fields) Dialog option for structure.
+* **Type: Array of Objects** _(required)_. The fields to display inside the dialog. Overwrites the [fields](#fields) Dialog option. Each type of field is constructed differently. See the [fields](#fields) Dialog option for structure.
   ```javascript
   [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
   ```
@@ -871,7 +871,7 @@ var value = responses.getValue(id)
 * **Type: PromptResponses object.** The return value from the [getPromptResponses](#getpromptresponses) method, or from the [buttons](#buttons) callback function, or the return value of the Dialog.Group field type.
 
 #### id
-* **Type: String or Number.** The 'id' (string) relating to a field/group within the array of prompt fields. Or the index (number) of a field/group within the array of prompt fields.
+* **Type: String or Number** _(required)_. The 'id' (string) relating to a field/group within the array of prompt fields. Or the index (number) of a field/group within the array of prompt fields.
 ```javascript
 "name"
 ```
@@ -989,7 +989,7 @@ var element = dialog.getElement(querySelector)
 * Created with ```new Dialog(options)```. See how to create the [Base Dialog object](#base-dialog-object) for more info.
 
 #### querySelector
-* **Type: String.** The query selector to find an HTML element within the dialog. Uses [Element.querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector ) from the context of the base dialog element. If no ```querySelector``` is provided, the base dialog element is returned.
+* **Type: String** _(optional)_. The query selector to find an HTML element within the dialog. Uses [Element.querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelector ) from the context of the base dialog element. If no ```querySelector``` is provided, the base dialog element is returned.
 ```javascript
 "#field1 input"
 ```
@@ -1024,7 +1024,7 @@ var elements = dialog.getElement(querySelector)
 * Created with ```new Dialog(options)```. See how to create the [Base Dialog object](#base-dialog-object) for more info.
 
 #### querySelector
-* **Type: String.** The query selector to find HTML elements within the dialog. Uses [Element.querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll ) from the context of the base dialog element.
+* **Type: String** _(required)_. The query selector to find HTML elements within the dialog. Uses [Element.querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Element/querySelectorAll ) from the context of the base dialog element.
 ```javascript
 "#field1 input, #field2 input"
 ```
@@ -1050,7 +1050,7 @@ elements.forEach(a => a.addEventListener("change", function() { alert(this.value
 ```
 
 # htmlEncode
-Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the dialog message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the dialog. The returned value should then be passed to the 'message' of the Dialog.show method.
+Use this method to encode a custom message which contains HTML characters, to allow it to be displayed inside the dialog message. For example, if displaying formatted XML with indented spacing and XML tags, calling this method will format the text into an HTML friendly message that displays nicely inside the dialog. The returned value should then be passed to the 'message' or 'content' of the Dialog.show method.
   
 NOTE: If you want to actually use HTML tags, like **&lt;b&gt;bold&lt;/b&gt;**, you should not use this method.
 ```javascript
@@ -1059,7 +1059,7 @@ var html = Dialog.htmlEncode(text)
 ![](https://user-images.githubusercontent.com/14048382/86215773-1b5f2280-bbd1-11ea-848b-008409f8e9b7.png)
 ### Parameters
 #### text
-* **Type: String.** The text to encode, e.g. a trace log.
+* **Type: String** _(required)_. The text to encode, e.g. a trace log.
 ```javascript
 "  <InnerFault>\n" +
 "    <ErrorCode>-2147220969</ErrorCode>\n" +
@@ -1108,12 +1108,11 @@ new Dialog(options).show();
 # TypeScript Definition
 The full TypeScript definition file for v3.1+ can be found here: [https://github.com/PaulNieuwelaar/alertjs/blob/master/alert.d.ts](https://github.com/PaulNieuwelaar/alertjs/blob/master/alert.d.ts). This should also support earlier versions in theory since the code is backwards compatible.
 
-You can reference this from your PCF controls for example along with the js, css, and img files found in the solution. If using a PCF control, you can make use of the PCF ComponentFramework PopupService, WebApi, and Utility by setting these when initializing your control. The JQuery module should also be added to your control and passed through to the ```Dialog.jQuery``` variable.
+You can reference this from your PCF controls for example along with the js, css, and img files found in the solution. If using a PCF control, you can make use of the PCF ComponentFramework PopupService, WebApi, and Utility by setting these when initializing your control.
 ```javascript
 Dialog.popupService = context.factory.getPopupService();
 Dialog.utility = context.utils;
 Dialog.webAPI = context.webAPI;
-Dialog.jQuery = $;
 ```
 
 # Deprecated functions
