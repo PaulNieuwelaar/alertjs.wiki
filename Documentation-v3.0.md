@@ -90,11 +90,11 @@ var dialog = new Dialog(options)
 ### options
 **object** _(recommended)_. An object containing all the options for displaying a dialog. 
   ```javascript
-  {
-      id: "saleDialog",
-      title: "Would you like to create a sale?",
-      icon: "QUESTION"
-  }
+{
+    id: "saleDialog",
+    title: "Would you like to create a sale?",
+    icon: "QUESTION"
+}
   ```
 The options object can contain the following properties:
 #### id
