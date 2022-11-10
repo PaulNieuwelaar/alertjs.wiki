@@ -88,7 +88,15 @@ var dialog = new Dialog(options)
 ```
 ## Parameters
 ### options
-**object** _(recommended)_. An object containing all the options for displaying this dialog. The object can contain the following attributes:
+**object** _(recommended)_. An object containing all the options for displaying a dialog. 
+  ```javascript
+  {
+      id: "saleDialog",
+      title: "Would you like to create a sale?",
+      icon: "QUESTION"
+  }
+  ```
+The options object can contain the following properties:
 #### id
 * **string** _(recommended)_. Set a custom ID to allow you to stack multiple dialogs without the previous being overwritten.
   ```javascript
@@ -114,8 +122,15 @@ var dialog = new Dialog(options)
   ```
 
 #### fields
-* **object[]** _(optional)_. The fields to display inside the dialog. Each field object is constructed differently depending on the type of field.
-   * **new Dialog.Group(options, extraAttributes)**
+* **object[]** _(optional)_. The fields to display inside the dialog.
+  ```javascript
+  [
+      new Dialog.Input({ id: "name", label: "Name" }),
+      new Dialog.MultiLine({ id: "details", label: "Details" })
+  ]
+  ```
+   * Each field object should be created using the following constructors (depending on the field type):
+   * **Group:** ```new Dialog.Group(options, extraAttributes)``` - Used to display a group of fields in a contained section.
       * **options**: object _(required)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the group. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(optional)_. The label text above the group.
@@ -123,7 +138,7 @@ var dialog = new Dialog(options)
          * **fields**: object[] _(required)_. The fields to display inside the group. These fields are created exactly as above.
          * **columns**: string | number _(optional)_. Allows for settings the "columns" CSS property on the group to display fields in more than 1 column, and optionally with a min width, e.g. "100px 2". If not specified, group fields will display in a single column by default.
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the div containing the fields. This can include things like: { style: "max-height: 100px" } to add a scrollbar to the group if the fields exceed the max height.
-   * **new Dialog.Input(options, extraAttributes)**
+   * **Input:** ```new Dialog.Input(options, extraAttributes)``` - Creates an ```<input>``` element, used for text, number, date, checkbox, radio, file, and other HTML input field types.
       * **options**: object _(recommended)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(recommended)_. The label text above or beside the field (depending on the type). Checkbox and Radio inputs have the label to the right. If no label is provided, the input will be displayed without a label.
@@ -139,14 +154,14 @@ var dialog = new Dialog(options)
             * **file**. Specify 'multiple' using extraAttributes.
             * **range**
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the input. This can include things like: { name: "radiolist" } to add a name grouping to radio buttons.
-   * **new Dialog.MultiLine(options, extraAttributes)**
+   * **MultiLine:** ```new Dialog.MultiLine(options, extraAttributes)``` - Creates a ```<textarea>``` element for capturing multiple lines of text.
       * **options**: object _(recommended)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(recommended)_. The label text above the field. If no label is provided, the text area will be displayed without a label.
          * **inline**: boolean _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
          * **value**: string _(optional)_. The default value for the text area.
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the text area. This can include things like: ```{ maxlength: 200 }``` to set a max length on the text area. Or ```{ style: "height: 200px" }``` to set a custom height for the text area.
-   * **new Dialog.OptionSet(options, extraAttributes)**
+   * **OptionSet:** ```new Dialog.OptionSet(options, extraAttributes)``` - Creates a ```<select>``` element with ```<option>``` elements to select a specific value or values.
       * **options**: object _(required)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(recommended)_. The label text above the field. If no label is provided, the option set will be displayed without a label.
@@ -157,7 +172,7 @@ var dialog = new Dialog(options)
             * **value**. number | string _(required)_. The value returned if this option is selected. Options with a value of ```-1``` (as a number) or ```"null"``` (as a string) will be ignored. Options with a value of ```""``` (empty string) will return a null value if selected.
             * **title**. string _(optional)_. The text to display in the tooltip when hovering over the option. If not specified, this will default to the option 'text'.
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the option set. This can include things like: { multiple: "multiple", style: "height: 100px" } to create a multi-select option set with a fixed height of 100px.
-   * **new Dialog.Lookup(options, extraAttributes)** - Only supported in Dynamics 365 version 9.0 and above
+   * **Lookup:** ```new Dialog.Lookup(options, extraAttributes)``` - Creates a lookup to a Dataverse table to select one or more rows. Only supported in Dynamics 365 version 9.0 and above
       * **options**: object _(required)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(recommended)_. The label text above the field. If no label is provided, the lookup will be displayed without a label.
@@ -167,20 +182,16 @@ var dialog = new Dialog(options)
          * **disableMru**: boolean _(optional)_. Decides whether to display the most recently used (MRU) items. Available only for Unified Interface.
          * **allowMultiSelect**: boolean _(optional)_. Allows for selecting and returning multiple values from the lookup window.
          * **callback**: function _(optional)_. Allows for executing a callback function immediately after a lookup value is selected, i.e. to automatically trigger the next step in a process. The first parameter of this function is the Array of selected Lookup Objects, with the same structure as a CRM lookup using .getValue(). The lookup object consists of a '```name```', '```id```', and '```entityType```'.
-         * **filters**: object[] _(optional)_. Used to filter the lookup results. These are added on top of the default lookup view filters. Each object in the array contains the following attributes:
+         * **filters**: object[] _(optional)_. Used to filter the lookup results. These are added on top of the default lookup view filters. Each object in the array contains the following properties:
             * **filterXml**: string _(required)_. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
             * **entityLogicalName**: string _(required)_. The entity type to apply this filter to.
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the lookup text box.
-   * **new Dialog.Custom(options)**
+   * **Custom:** ```new Dialog.Custom(options)``` - Used to display custom text or HTML in place of a field.
       * **options**: object _(recommended)_. The options for the field. The following properties can be set.
          * **id**: string _(recommended)_. A unique identifier for the field. This will be used as the 'id' property when getting prompt responses.
          * **label**: string _(optional)_. The label text above the field. If no label is provided, the text area will be displayed without a label.
          * **inline**: boolean _(optional)_. Sets the label to be aligned above the field, or beside the field inline. Defaults to ```true```.
          * **value**: string | HTMLElement _(recommended)_. The custom HTML or element to display in place of the field. This can be static text, HTML, or a combination.
-
-  ```javascript
-  [new Dialog.Input({ label: "Name" }), new Dialog.MultiLine({ label: "Details" })]
-  ```
 
 #### buttons
 * **Type: object[]** _(optional)_. The buttons to display inside the dialog. If this is not set, a default "OK" button is displayed, which simply closes the message. If this is set to an empty array, no buttons will be displayed, meaning the dialog can only be dismissed using the 'X' or the [close](#close) function. Note: the default OK button is not displayed when using [showIFrame](#showiframe), [showWebResource](#showwebresource), or [showCanvasApp](#showcanvasapp).
@@ -304,7 +315,7 @@ var dialog = new Dialog(options)
   Canvas app and regular iframe query strings are added directly, e.g.: ```?someVar1=value1&someVar2=2```.
 
 # Adding additional options
-Once you've created a new Dialog() object, you can add additional options at any time. Each of the 'options' attributes can also be used as a function on the base Dialog object. These will automatically update the values on a dialog that has already been shown, and can be chained together.
+Once you've created a new Dialog() object, you can add additional options at any time. Each of the 'options' properties can also be used as a function on the base Dialog object. These will automatically update the values on a dialog that has already been shown, and can be chained together.
 E.g.:
 ```javascript
 new Dialog({ title: "Create new sale", message: "This will create the new sale record." }).show();
@@ -318,7 +329,7 @@ which is also the same as:
 var dialog = new Dialog({ title: "Create new sale"}).show();
 dialog.message("This will create the new sale record.");
 ```
-This can be useful when creating multi-page prompts, for example, to maintain a base dialog object, and modify individual attributes as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Dialog object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .close(), etc.
+This can be useful when creating multi-page prompts, for example, to maintain a base dialog object, and modify individual properties as needed before displaying the next page. All functions (with the exception of the 'get' functions) return the base Dialog object, so you can chain them together on one line. This includes the options .title(), .message(), etc, and also the main functions .show(), .close(), etc.
 
 # show
 Use this method to show any type of dialog. This can be called from a form, view, or anywhere that supports JavaScript.
@@ -823,7 +834,7 @@ var responses = dialog.getPromptResponses()
          * **checkbox**: Returns a boolean. Returns true if checked, otherwise false.
          * **number**: Returns a number.
          * **range**: Returns a number.
-         * **file**: Returns a File[] containing the data for the uploaded file(s). Each File object has the following attributes:
+         * **file**: Returns a File[] containing the data for the uploaded file(s). Each File object has the following properties:
             * **lastModified**: number. The last modified time of the file in milliseconds.
             * **name**: string. The file name.
             * **size**: number. The file size in bytes.
