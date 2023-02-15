@@ -1,1 +1,1 @@
-[Dialog Builder Documentation](https://github.com/PaulNieuwelaar/alertjs/wiki/Documentation-v3.0)
+[Dialog Builder Documentation](https://www.magnetismsolutions.com/documentation/dialog-builder)
