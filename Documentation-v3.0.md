@@ -1,3 +1,5 @@
+
+# Dialog Builder Documentation
 * [Download Dialog Builder latest version](https://www.magnetismsolutions.com/our-products/alertjs-alert-popup-for-d365?SQF_SOURCE=Documentation#trial)
 * [Dialog Builder release notes](https://www.magnetismsolutions.com/releases/dialog-builder)
 
@@ -37,7 +39,7 @@
    * [showWebResource](#showwebresource)
    * [showIFrame](#showiframe)
    * [showPrompt](#showprompt)
-   * [showAsync](#showAsync)
+   * [showAsync](#showasync)
    * [getIFrameWindow](#getiframewindow)
    * [getCrmWindow](#getcrmwindow)
    * [getPromptResponses](#getpromptresponses)
@@ -734,7 +736,7 @@ var response = await dialog.showAsync()
 * All options for showAsync are the same as for the [show](#show) method.
 
 ### Return type
-* **Type: Promise\<object\>.** Returns a promise containing the field responses from the dialog, and the button which was selected. Can be awaited, or accessed via ``.then(callback)``. Promise object contains the following properties:
+* **Type: Promise&lt;object&gt;.** Returns a promise containing the field responses from the dialog, and the button which was selected. Can be awaited, or accessed via ``.then(callback)``. Promise object contains the following properties:
   * **button (object)**: The Dialog.Button object which was selected to close the dialog. This contains all the properties from the [dialog button](#buttons), including ``label``, ``callback``, ``setFocus``, and ``preventClose``. If the dialog is closed without using a dialog button, this will be an empty object, e.g. ``{}``.
   * **data (object)**: Returns an object containing each of the fields from the dialog as a property. Each property will be named using the ```id``` of the field if specified, or by its index prefixed with an underscore, e.g. ```_0```. Follows the same structure as the [getData](#getData) method.
   * **window (window)**: Returns the window object from the dialog iframe or web resource when using [showIFrame](#showIFrame) or [showWebResource](#showWebResource). Used to access iframe document to get custom inputs etc.
@@ -750,7 +752,7 @@ var dialog = new Dialog({
 var response = await dialog.showAsync();
 
 if (response.button.label === "OK") {
-    var input = response.data.input01; // input is the field ID
+    var input = response.data.input01; // input01 is the field ID
     alert(input);
 }
 ```
@@ -763,7 +765,7 @@ var dialog = new Dialog({
 
 dialog.showAsync().then(function(response) {
     if (response.button.label === "OK") {
-        var input = response.data.input01; // input is the field ID
+        var input = response.data.input01; // input01 is the field ID
         alert(input);
     }
 });
@@ -795,21 +797,6 @@ var buttonCallback = function (context) {
 
 dialog.buttons([new Dialog.Button("OK", buttonCallback)]);
 dialog.showWebResource("new_/html/tester.html");
-```
-
-# getCrmWindow
-This method can be called from inside an iframe (web resource), and gives you context of the CRM form where other form scripts are loaded. This allows you to access CRM functions, and your own custom JavaScript libraries from inside iframe dialogs. From inside a web resource, for example, you can call ```parent.Dialog.getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
-```javascript
-var crmWindow = parent.Dialog.getCrmWindow()
-```
-### Return type
-* **Type: window.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
-
-### Example
-```javascript
-var crmWindow = parent.Dialog.getCrmWindow();
-
-crmWindow.Xrm.Page.getAttribute("name").setValue("something")
 ```
 
 # getPromptResponses
@@ -1127,7 +1114,25 @@ Dialog.webAPI = context.webAPI;
 ```
 
 # Deprecated functions
-This area lists all deprecated functions and options for Dialog Builder. For a more complete list of version history and changes, view the [release notes](https://github.com/PaulNieuwelaar/alertjs/releases/tag/DialogBuilder).
+This area lists all deprecated functions and options for Dialog Builder. For a more complete list of version history and changes, view the [release notes](https://www.magnetismsolutions.com/releases/dialog-builder).
+## Deprecated in v3.3.2
+### getCrmWindow
+_Using parent.Dialog is no longer recommended as the parent Dialog can be inconsistently overwritten by other forms/web resources. Accessing the CRM form scripts from an HTML web resource is also not best practice. Instead, you should only be running code from within the HTML web resource. Try not to access scripts from other frames. This is particularly important now that CRM can display forms within forms. Add a reference directly to Dialog Builder from HTML web resources using e.g. ```<script src="mag_/js/alert.js"></script>```._
+
+This method can be called from inside an iframe (web resource), and gives you context of the CRM form where other form scripts are loaded. This allows you to access CRM functions, and your own custom JavaScript libraries from inside iframe dialogs. From inside a web resource, for example, you can call ```parent.Dialog.getCrmWindow().doSomething();```, where "doSomething()" represents a custom function loaded onto the parent form.
+```javascript
+var crmWindow = parent.Dialog.getCrmWindow()
+```
+#### Return type
+* **Type: window.** The window representing the CRM form, or client API wrapper if turbo forms are enabled. This window contains all of your custom web resource libraries loaded onto the form.
+
+#### Example
+```javascript
+var crmWindow = parent.Dialog.getCrmWindow();
+
+crmWindow.Xrm.Page.getAttribute("name").setValue("something")
+```
+
 ## Deprecated in v3.3.0
 ### jQuery Dialog option and function
 * **Type: JQuery object.** Using jQuery is no longer recommended. Use .getElement() to return the HTML dialog element instead, then use .querySelector/.querySelectorAll. Sets the global jQuery reference to be used by all dialogs. If not set, the window/parent jQuery reference will be used.
