@@ -187,6 +187,7 @@ The options object can contain the following properties:
          * **filters**: object[] _(optional)_. Used to filter the lookup results. These are added on top of the default lookup view filters. Each object in the array contains the following properties:
             * **filterXml**: string _(required)_. A FetchXML [custom filter](https://docs.microsoft.com/en-us/dynamics365/customer-engagement/developer/clientapi/reference/controls/addcustomfilter#parameters) to apply on top of the lookup view filters. This should **not** be URL encoded.
             * **entityLogicalName**: string _(required)_. The entity type to apply this filter to.
+         * **viewIds**: string[] _(optional)_. The view ID's to include in the lookup window. The first view is set as the default view. If not specified, all views are displayed.
       * **extraAttributes**: object _(optional)_. Extra HTML attributes that will be added to the lookup text box.
    * **Custom:** ```new Dialog.Custom(options)``` - Used to display custom text or HTML in place of a field.
       * **options**: object _(recommended)_. The options for the field. The following properties can be set.
